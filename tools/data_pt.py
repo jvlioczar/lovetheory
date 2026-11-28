@@ -2287,7 +2287,7 @@ UI.update(chart_sliders="Réguas", chart_prefs="Preferências", sd_prefs_title="
 # Autodescoberta (2026-11-28): rótulo da marca na régua e mais três gostos (sempre no FIM de cada lista).
 UI.update(presumed_mark="presumido")
 _T = {k: lst for k, _, lst in TASTES}
-_T["cultura"] += ["ética", "filosofia"]
+_T["cultura"] += ["ética", "filosofia", "internet"]
 _T["filme"] += ["crime e máfia"]
 
 # ---------------------------------------------------------------------------
