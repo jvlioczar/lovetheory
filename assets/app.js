@@ -122,7 +122,7 @@
       var vals = chart === "radar" ? spec.values : null, rows = chart === "bars" ? spec.rows : null, groups = chart === "groups" ? spec.groups : null, gOver = false;
       x.fillStyle = "#f7efe7"; x.fillRect(0, 0, W, H);
       x.fillStyle = "#e6d9d0"; for (var i = 20; i < W; i += 24) for (var j = 20; j < H; j += 24) { x.beginPath(); x.arc(i, j, 1.6, 0, 7); x.fill(); }
-      var m = Math.round(W * .06), bar = Math.round(W * .05), pad = Math.round(W * .05);
+      var m = Math.round(W * .038), bar = Math.round(W * .05), pad = Math.round(W * .045);
       var px = m + pad, tw = W - (m + pad) * 2, bottom = H - m - pad;
       x.save(); x.translate(W / 2, H / 2); x.rotate(-.01); x.translate(-W / 2, -H / 2);
       rr(x, m + 8, m + 8, W - m * 2, H - m * 2, 28); x.fillStyle = "#2a1d2c"; x.fill();
@@ -158,24 +158,40 @@
         while (R > 60 && !fitR(R)) R -= 6;
         if (R > 60) { canvasRadar(x, W / 2, y + labelM + R, R, vals, spec.values2, spec.max); y += R * 2 + labelM * 2; }
       } else if (rows) {
-        var cols = H < 1600 ? 2 : 1, gapC = Math.round(W * .05), cw = Math.round((tw - gapC * (cols - 1)) / cols), perCol = Math.ceil(rows.length / cols);
-        var rowH = Math.min(Math.round(W * (cols === 2 ? .085 : .072)), Math.floor(avail / perCol)), y0 = y;
+        /* muitas réguas: duas colunas em todos os formatos, para a linha ter altura e o texto das pontas ficar legível */
+        var cols = H < 1600 || rows.length > 14 ? 2 : 1, gapC = Math.round(W * .05), cw = Math.round((tw - gapC * (cols - 1)) / cols), perCol = Math.ceil(rows.length / cols);
+        var rowH = Math.min(Math.round(W * (cols === 2 ? (H < 1600 ? .125 : .15) : .072)), Math.floor(avail / perCol)), y0 = y;
+        /* u: altura que dimensiona o texto; quando sobra espaço, a linha cresce e o texto para num teto */
+        var u = Math.min(rowH, Math.round(W * .1)), gapT = Math.round(W * .015);
+        /* linha alta (story) e algum nome não cabe ao lado da posição: a posição desce para a linha de baixo e o nome fica inteiro */
+        var tall = cols === 2 && rowH >= Math.round(W * .115) && rows.some(function (r) {
+          x.font = "700 " + Math.round(u * .33) + "px Caveat, cursive"; var w = x.measureText(r.pos).width;
+          x.font = "700 " + Math.round(u * .25) + "px 'DM Sans', sans-serif"; return x.measureText(r.name).width > cw - w - gapT;
+        });
+        if (tall) u = Math.min(Math.round(rowH / 1.2), Math.round(W * .1));
         rows.forEach(function (r, i) {
           var c = Math.floor(i / perCol), cx0 = px + c * (cw + gapC), ry = y0 + (i - c * perCol) * rowH;
-          x.textAlign = "right"; x.fillStyle = "#b8236f"; x.font = "700 " + Math.round(rowH * .32) + "px Caveat, cursive"; x.fillText(r.pos, cx0 + cw, ry + rowH * .3);
-          var posW = x.measureText(r.pos).width, nm = r.name;
-          x.textAlign = "left"; x.fillStyle = "#2a1d2c"; x.font = "700 " + Math.round(rowH * .25) + "px 'DM Sans', sans-serif";
-          while (nm.length > 3 && x.measureText(nm).width > cw - posW - Math.round(W * .015)) nm = nm.replace(/…$/, "").slice(0, -1) + "…";
-          x.fillText(nm, cx0, ry + rowH * .28);
-          var by = ry + rowH * .42, bh = Math.round(rowH * .2);
+          x.textAlign = "right"; x.fillStyle = "#b8236f"; x.font = "700 " + Math.round(u * .33) + "px Caveat, cursive";
+          if (tall) { x.textAlign = "left"; x.fillText(r.pos, cx0, ry + u * .54); } else x.fillText(r.pos, cx0 + cw, ry + u * .29);
+          var posW = tall ? -gapT : x.measureText(r.pos).width, nm = r.name, nf = Math.round(u * .25), nMin = Math.round(u * .21);
+          x.textAlign = "left"; x.fillStyle = "#2a1d2c"; x.font = "700 " + nf + "px 'DM Sans', sans-serif";
+          /* o nome primeiro diminui um pouco; só depois é cortado */
+          while (nf > nMin && x.measureText(nm).width > cw - posW - gapT) { nf--; x.font = "700 " + nf + "px 'DM Sans', sans-serif"; }
+          while (nm.length > 3 && x.measureText(nm).width > cw - posW - gapT) nm = nm.replace(/…$/, "").slice(0, -1) + "…";
+          x.fillText(nm, cx0, ry + u * .27);
+          var by = ry + u * (tall ? .64 : .37), bh = Math.round(u * .16);
           rr(x, cx0, by, cw, bh, 99); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 2; x.strokeStyle = "#2a1d2c"; x.stroke();
           if (r.vari) { var b0 = Math.max(0, r.x / 4 - r.vari * .1), b1 = Math.min(1, r.x / 4 + r.vari * .1); x.save(); rr(x, cx0, by, cw, bh, 99); x.clip(); x.fillStyle = "rgba(216,64,143,.34)"; x.fillRect(cx0 + cw * b0, by, cw * (b1 - b0), bh); x.restore(); rr(x, cx0, by, cw, bh, 99); x.stroke(); }
           if (r.presumed != null) { x.fillStyle = "#2a1d2c"; x.fillRect(cx0 + cw * r.presumed / 4 - 1.5, by - bh * .3, 3, bh * 1.6); }
-          x.beginPath(); x.arc(cx0 + cw * r.x / 4, by + bh / 2, bh * .5, 0, 7); x.fillStyle = "#d8408f"; x.fill(); x.stroke();
-          x.fillStyle = "#8c7a8f"; x.font = "600 " + Math.round(rowH * .19) + "px 'DM Sans', sans-serif";
-          x.textAlign = "left"; x.fillText(r.poles[0], cx0, by + bh + rowH * .22); x.textAlign = "right"; x.fillText(r.poles[1], cx0 + cw, by + bh + rowH * .22);
+          x.beginPath(); x.arc(cx0 + cw * r.x / 4, by + bh / 2, bh * .62, 0, 7); x.fillStyle = "#d8408f"; x.fill(); x.stroke();
+          /* pontas da escala: do tamanho do nome; se as duas não cabem lado a lado, só essa linha diminui */
+          var pf = Math.round(u * .26); x.fillStyle = "#5b4a5e"; x.font = "600 " + pf + "px 'DM Sans', sans-serif";
+          var pw = x.measureText(r.poles[0]).width + x.measureText(r.poles[1]).width;
+          if (pw > cw - gapT) { pf = Math.floor(pf * (cw - gapT) / pw); x.font = "600 " + pf + "px 'DM Sans', sans-serif"; }
+          if (!cv._pf || pf < cv._pf) cv._pf = pf;
+          x.textAlign = "left"; x.fillText(r.poles[0], cx0, by + bh + u * .29); x.textAlign = "right"; x.fillText(r.poles[1], cx0 + cw, by + bh + u * .29);
         });
-        x.textAlign = "left"; y = y0 + perCol * rowH;
+        x.textAlign = "left"; y = y0 + perCol * rowH; cv.dataset.pole = Math.round(u * .26) + "/" + cv._pf; cv._pf = 0;
       } else if (groups) {
         /* etiquetas por grupo; a letra diminui até caber na altura disponível */
         var gsz = Math.round(W * .03), lay;
