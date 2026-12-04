@@ -327,7 +327,7 @@ class Site:
                 f'<a class="card" href="{self.prop_path(p)}"><p class="num">{D.PROPS.index(p)+1:02d}</p><h3>{e(p["name"])}</h3><p class="small">{e(p["lead"])}</p></a>' for p in ps) + "</div>"
         idx = '<div class="grid g4">' + "".join(f'<a class="card" href="{P[k]}"><h3>{e(t)}</h3><p class="small">{e(d)}</p></a>' for k, t, d in T["pages"]) + "</div>"
         H = self.D.HOME
-        intro = self.section(T["intro_title"], '<div class="card big prose">' + "".join(f"<p>{e(t)}</p>" for t in T["intro"]) + '</div>')
+        intro = self.section(T["intro_title"], '<div class="card big prose">' + "".join(f"<p><strong>{e(t)}</strong></p>" if i == 0 else f"<p>{e(t)}</p>" for i, t in enumerate(T["intro"])) + '</div>')   # o primeiro parágrafo, a pergunta de partida, vai em negrito
         thesis = self.section(T["method_title"], self.cards([(f"{i+1}.", t, p) for i, (t, p) in enumerate(H["thesis"])], "g4"))
         body = self.page_hero(T["kicker"], T["title"], T["lead"]) + intro + thesis + self.section(self.D.PAGES["theory_pages"], idx) + self.section(T["props_title"], props, T["props_lead"], sid="properties")
         self.out(P["theory"], self.page(P["theory"], T["title"], T["desc"], body, "theory"))
