@@ -53,6 +53,10 @@ LISTS_SHORT = {
 }
 
 
+def check_notice(D):
+    assert set(D.NOTICE["tools"]) == set(NOTICE_KEYS), set(D.NOTICE["tools"]) ^ set(NOTICE_KEYS)   # um aviso por teste, nem mais nem menos
+
+
 def prepare_myths(D):
     """Marca as afirmações da versão curta e calcula o tempo aproximado das duas versões."""
     M = D.MYTHS
@@ -98,7 +102,8 @@ REDIRECTS = [("pt/bucket-list-do-amor.html", "pt/antes-de-partir-amor.html"), ("
 LIST_KEYS = ("spark", "lovelist", "sexlist")
 # Testes com o bloco "mande para alguém fazer" (Meus retratos e Minhas flags são páginas pessoais, ficam de fora).
 SHARE_KEYS = ("scale", "couple", "selflove", "selfdiscover", "stay", "limits", "myths", "spark", "lovelist", "sexlist")
-SHARE_PAIR = ("couple", "limits", "spark", "lovelist", "sexlist")   # têm link próprio para comparar respostas a dois   # as três ferramentas de lista (app.js: lists)
+SHARE_PAIR = ("couple", "limits", "spark", "lovelist", "sexlist")
+NOTICE_KEYS = SHARE_KEYS + ("myflags",)   # toda ferramenta que usa tool_shell tem aviso próprio (Meus retratos usa o do rodapé)   # têm link próprio para comparar respostas a dois   # as três ferramentas de lista (app.js: lists)
 
 try:
     import rcssmin, rjsmin
@@ -239,7 +244,7 @@ class Site:
 <main id="main" tabindex="-1">
 {body}
 </main>
-<footer class="foot"><div class="wrap"><p class="script">{e(PG['footer'])}</p><p><a href="{P['glossary']}">{e(PG['glossary_link'])}</a> · <a href="{P['about']}">{e(PG['about'])}</a> · <a href="{P['privacy']}">{e(PG['privacy_link'])}</a> · <a href="https://biblioverse.org">BiblioVerse</a> · <small>{e(PG['copyright'])}</small></p></div></footer>
+<footer class="foot"><div class="wrap"><p class="script">{e(PG['footer'])}</p><p><a href="{P['glossary']}">{e(PG['glossary_link'])}</a> · <a href="{P['about']}">{e(PG['about'])}</a> · <a href="{P['about']}#notice">{e(D.NOTICE['footer'])}</a> · <a href="{P['privacy']}">{e(PG['privacy_link'])}</a> · <a href="https://biblioverse.org">BiblioVerse</a> · <small>{e(PG['copyright'])}</small></p></div></footer>
 {NAV_JS}{CF_SNIPPET}
 </body>
 </html>
@@ -264,7 +269,15 @@ class Site:
 
     def tool_shell(self, tool):
         PG = self.D.PAGES
-        return f'<div class="wrap tool"><div id="app" data-tool="{tool}"><noscript><div class="note">{e(PG["noscript"])}</div></noscript><p class="muted">{e(PG["loading"])}</p></div></div>' + self.share_block(tool)
+        return f'<div class="wrap tool"><div id="app" data-tool="{tool}"><noscript><div class="note">{e(PG["noscript"])}</div></noscript><p class="muted">{e(PG["loading"])}</p></div></div>' + self.notice_block(tool) + self.share_block(tool)
+
+    def notice_block(self, key):
+        """Aviso do teste: o que ele não é, quando procurar um profissional e, onde cabe, os canais de ajuda."""
+        N = self.D.NOTICE
+        if key not in NOTICE_KEYS:
+            return ""
+        return (f'<div class="wrap tool"><aside class="notice" aria-labelledby="nt-t"><p class="notice-h" id="nt-t">{e(N["label"])}</p>'
+                f'<p>{e(N["tools"][key])}</p><p><a href="{self.P["about"]}#notice">{e(N["more"])} →</a></p></aside></div>')
 
     def share_block(self, key):
         """Convite para outra pessoa fazer o teste. Links comuns, sem script de terceiros, sempre com o endereço
@@ -316,6 +329,8 @@ class Site:
 </section>'''
         body += self.section(PG["tools_title"], tools)
         body += self.section(H["independence_title"], f'<div class="card big pink"><p class="lead" style="margin:0;max-width:none">{e(H["independence"])}</p></div>')
+        N = D.NOTICE
+        body += self.section(None, f'<aside class="notice" aria-labelledby="nt-t"><p class="notice-h" id="nt-t">{e(N["label"])}</p><p>{e(N["home"])}</p><p><a href="{P["about"]}#notice">{e(N["more"])} →</a></p></aside>')
         self.out("index.html", self.page("index.html", PG["home_title"], D.DESCRIPTION, body, "home"))
 
     def build_theory(self):
@@ -489,6 +504,10 @@ class Site:
     def build_about(self):
         P, A, X = self.P, self.D.ABOUT, self.D.PAGES["about_page"]
         body = self.page_hero(X["kicker"], A["title"], A["text"][0]) + self.section(None, "".join(f"<p class=lead>{e(t)}</p>" for t in A["text"][1:]))
+        N = self.D.NOTICE
+        blocks = "".join(f'<div class="card big policy"><h3>{e(h)}</h3>' + "".join(f"<p>{e(t)}</p>" for t in ps) + (("<ul>" + "".join(f"<li>{e(t)}</li>" for t in items) + "</ul>") if items else "") + "</div>"
+                         for h, ps, items in N["blocks"])
+        body += self.section(N["title"], f'<div class="policy-wrap" style="padding-top:0">{blocks}</div>', N["lead"], sid="notice")
         body += self.section(A["privacy_title"], f'<p class="lead">{e(X["privacy_short"])}</p><p><a class="btn ghost" href="{P["privacy"]}">{e(X["privacy_more"])}</a></p>', sid="privacy")
         self.out(P["about"], self.page(P["about"], A["title"], X["desc"], body))
 
@@ -526,7 +545,7 @@ class Site:
     def llms(self):
         D, P, PG = self.D, self.P, self.D.PAGES
         home = f"{SITE}/{self.prefix}"
-        L = [f"# {D.SITE_NAME}", "", f"> {D.DESCRIPTION}", "", D.HOME["lead"], "", D.HOME["independence"], "", D.HOME["adult"], ""]
+        L = [f"# {D.SITE_NAME}", "", f"> {D.DESCRIPTION}", "", D.HOME["lead"], "", D.HOME["independence"], "", D.HOME["adult"], "", D.NOTICE["home"], ""]
         L += [f"## {PG['tools_title']}", ""] + [f"- [{t['name']}]({self.url(P[t['key']])}): {t['text']}" for t in D.TOOLS] + [""]
         L += [f"## {PG['theory']['title']}", ""] + [f"- [{t}]({self.url(P[k])}): {d}" for k, t, d in PG["theory"]["pages"]] + [""]
         L += [f"## {PG['theory']['props_title']}", ""] + [f"- [{p['name']}]({self.url(self.prop_path(p))}): {p['lead']}" for p in D.PROPS] + [""]
@@ -569,6 +588,11 @@ class Site:
         for th in M["themes"]:
             L += [f"### {th['title']}", "", th["lead"], ""] + [f"- {it[0]} {M['t']['is_true'] if it[1] else M['t']['is_myth']} {it[2]}" + "".join(f" [{l}]({u})" for l, u in (it[3] if len(it) > 3 else [])) for it in th["items"]] + [""]
         L += [f"## {PG['glossary']['title']}", ""] + [f"- {t}: {d}" for _, t, d, _ in D.GLOSSARY] + [""]
+        N = D.NOTICE
+        L += [f"## {N['title']}", ""]
+        for h, ps, items in N["blocks"]:
+            L += [f"### {h}", ""] + sum(([t, ""] for t in ps), []) + ([f"- {t}" for t in items] + [""] if items else [])
+        L += [f"### {D.PAGES['tools_title']}", ""] + [f"- {D.PAGES['tools'][k][0] if k in D.PAGES['tools'] else D.PAGES['flags']['mine_title']}: {N['tools'][k]}" for k in NOTICE_KEYS] + [""]
         return "\n".join(L)
 
 
@@ -634,6 +658,7 @@ def main():
     build_assets()
     for _, D, _ in LANGS:
         prepare_myths(D)
+        check_notice(D)
     sites = [Site(code, D, prefix) for code, D, prefix in LANGS]
     for s in sites:
         s.build()

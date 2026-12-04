@@ -2302,3 +2302,55 @@ PRIVACY["sections"].insert(2, ("Os botões de compartilhar", [
     "Abaixo de cada teste há botões para mandar a página a outra pessoa por WhatsApp, Telegram, Facebook, X ou e-mail. São links comuns: nada é carregado dessas empresas ao abrir a página e nada é enviado até você clicar.",
     "Ao clicar, o aplicativo ou a rede que você escolheu recebe o endereço da página e um texto de apresentação, nunca as suas respostas. A partir daí vale a política de privacidade de cada serviço."], []))
 PRIVACY["updated"] = "Atualizada em 28 de novembro de 2026."
+
+# ---------------------------------------------------------------------------
+# Avisos (2026-12-05): o geral vai no Sobre (#notice), resumido na home e no llms; cada teste tem o seu, logo abaixo da ferramenta.
+# Cada bloco do geral: (título, [parágrafos], [itens de lista]).
+# ---------------------------------------------------------------------------
+NOTICE = dict(
+    title="Aviso importante", lead="Leia antes de usar os testes.",
+    label="Aviso", more="Aviso completo e canais de ajuda", footer="Aviso",
+    home=("O site é conteúdo de educação e de reflexão, para adultos. Não é diagnóstico e não substitui psicólogo, sexólogo, médico nem advogado: "
+          "se você precisa de ajuda, procure um profissional. Em caso de violência ou de relacionamento abusivo, procure ajuda e denuncie: "
+          "no Brasil, ligue 180, ou 190 em emergência."),
+    blocks=[
+        ("O que o site é", ["The Love Theory é conteúdo de educação e de reflexão sobre amor, relacionamentos e sexualidade, feito para adultos. "
+                            "Os testes devolvem o que você mesmo respondeu, de forma organizada. Não são instrumentos clínicos validados, e os resultados não são diagnóstico, laudo nem prova de nada."], []),
+        ("O que o site não é", ["Nada aqui é aconselhamento psicológico, médico, sexológico ou jurídico, e nada aqui substitui o atendimento de um profissional. "
+                                "O site não conhece a sua história e não pode dizer o que você deve fazer com a sua vida ou com o seu relacionamento."], []),
+        ("Quando procurar um profissional", [], [
+            "Sofrimento emocional que não passa: psicólogo ou psiquiatra.",
+            "Conflitos que se repetem no casal: terapeuta de casal.",
+            "Dificuldades sexuais, dor, ou dúvidas sobre desejo e prazer: médico ou sexólogo.",
+            "Prevenção, contracepção, infecções e exames: profissional de saúde.",
+            "Separação, guarda, pensão, medida protetiva: advogado ou Defensoria Pública."]),
+        ("Violência e relacionamento abusivo", ["Agressão, ameaça, humilhação constante, controle do seu dinheiro, do seu celular ou de com quem você fala, e sexo sem consentimento "
+                                                "são violência, não problema de casal. Não espere um teste confirmar: procure ajuda e denuncie."], [
+            "Ligue 180: Central de Atendimento à Mulher, 24 horas, gratuito. Orienta e recebe denúncias.",
+            "Ligue 190: Polícia Militar, em perigo imediato.",
+            "Disque 100: violações de direitos humanos, incluindo violência contra crianças, adolescentes, idosos, pessoas com deficiência e pessoas LGBTQIA+.",
+            "Delegacia da Mulher, ou qualquer delegacia, para registrar a ocorrência e pedir medida protetiva.",
+            "Se você presencia ou sabe de violência contra outra pessoa, também pode denunciar por esses canais.",
+            "Fora do Brasil, procure os serviços de emergência e os canais de ajuda do seu país."]),
+        ("Se você pensa em se machucar", ["Fale com alguém agora. O CVV atende pelo 188, 24 horas, de graça, e também por chat em cvv.org.br. "
+                                          "Em emergência, ligue para o SAMU (192) ou vá a um pronto-socorro."], []),
+        ("Sexo: consentimento, saúde e lei", ["O conteúdo sexual é para maiores de 18 anos. Nenhuma prática citada é recomendação ou incentivo. "
+                                              "Toda prática exige o consentimento livre de todos os envolvidos, que pode ser retirado a qualquer momento, e cuidado com a saúde. "
+                                              "As leis mudam de país para país: informe-se sobre a do lugar onde você está."], []),
+        ("Responsabilidade", ["O conteúdo é oferecido como está, para fins educativos. O que você faz com ele, e as decisões que toma a partir dele, são escolha e responsabilidade suas. "
+                              "Apesar do cuidado na revisão, pode haver erros ou informação desatualizada."], []),
+    ],
+    tools=dict(
+        scale="A Escala do Amor é um retrato do que você sente hoje, feito com as suas próprias respostas. Não avalia a outra pessoa, não diz se a relação é saudável e não substitui acompanhamento psicológico. Se o que apareceu aqui preocupa você ou faz sofrer, converse com um psicólogo.",
+        couple="O Teste de Casal mostra onde as respostas de vocês diferem. Não diz quem tem razão e não substitui terapia de casal: se as diferenças viram briga constante, procurem um terapeuta de casal. Se há medo, controle, ameaça ou agressão, isso não é assunto para teste: procure ajuda pelo 180, ou pelo 190 em emergência.",
+        selflove="O Autoamor não mede autoestima e não diagnostica depressão, ansiedade nem qualquer transtorno. Se a tristeza, a culpa ou a autocrítica são constantes e atrapalham a sua vida, procure um psicólogo ou um psiquiatra. Se você pensa em se machucar ou em tirar a própria vida, ligue agora para o CVV (188, 24 horas, gratuito) ou vá a um pronto-socorro.",
+        selfdiscover="A Autodescoberta é um exercício de reflexão. Não diagnostica nada e não define a sua orientação sexual, a sua identidade de gênero nem qualquer outro rótulo: quem diz quem você é, é você. Se essas questões trazem sofrimento, procure um psicólogo de sua confiança. Se você sofre rejeição ou violência por causa delas, o Disque 100 recebe denúncias.",
+        stay="O Ficar ou ir? organiza as suas razões. Ele não decide por você e não é aconselhamento psicológico nem jurídico. Separação, guarda de filhos, moradia e dinheiro pedem um advogado ou a Defensoria Pública, e um psicólogo ajuda a atravessar o processo. Se há violência, ameaça ou controle, a prioridade é a sua segurança: ligue 180, ou 190 em emergência.",
+        limits="Os Limites servem para conversar sobre acordos entre adultos. O resultado não diz o que é certo, não prova traição e não vale como acordo jurídico. Limite é o que se combina, não o que se impõe: se a outra pessoa controla com quem você fala, o seu celular, o seu dinheiro ou a sua roupa, isso é sinal de relacionamento abusivo, e o 180 orienta.",
+        spark="O Manter a Chama é uma lista de ideias para adultos, e nada nela é recomendação. Só vale o que todos os envolvidos querem, e qualquer pessoa pode mudar de ideia a qualquer momento. Dificuldades sexuais que persistem, como dor ou falta de desejo, pedem um médico ou um sexólogo; conflitos que se repetem, um terapeuta de casal. A lista não substitui nenhum deles.",
+        lovelist="Antes de Partir: Amor é uma lista de desejos, não um padrão do que um relacionamento precisa ter. Não ter vivido um item não é falha, e nenhum item vale como conselho para a sua vida. Se a solidão ou a comparação com os outros trazem sofrimento, um psicólogo pode ajudar.",
+        sexlist="Antes de Partir: Sexo é uma lista para adultos, e nenhum item é recomendação ou incentivo. Toda prática exige o consentimento de todos os envolvidos, que pode ser retirado a qualquer momento, além de cuidado com a saúde e respeito à lei do lugar onde você está; a escolha e o risco são de quem pratica. Dúvidas de saúde sexual são assunto para um médico, e dificuldades sexuais, para um sexólogo. Se alguém forçou ou pressionou você a um ato sexual, isso é violência: procure ajuda pelo 180 ou pelo Disque 100, ou pelo 190 em emergência.",
+        myths="A Mitologia Sexual é educação sexual em linhas gerais. Não é orientação médica, psicológica nem jurídica: as leis mudam de país para país, e as explicações resumem assuntos que têm exceções. Para sintomas, prevenção, contracepção e exames, consulte um profissional de saúde; para um caso concreto de lei, um advogado ou a Defensoria Pública. Se você sofreu violência sexual, a culpa não é sua: procure atendimento de saúde o quanto antes e ligue 180 ou Disque 100.",
+        myflags="Uma flag é um sinal para observar. Não é diagnóstico da outra pessoa e, sozinha, não prova abuso. Vários sinais vermelhos juntos, ou medo de quem está com você, pedem ajuda de verdade: converse com um psicólogo e, se há ameaça, controle ou agressão, ligue 180, ou 190 em emergência.",
+    ),
+)

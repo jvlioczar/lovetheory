@@ -2134,3 +2134,53 @@ PRIVACY["sections"].insert(2, ("The share buttons", [
     "Under each test there are buttons to send the page to someone else by WhatsApp, Telegram, Facebook, X or email. They are plain links: nothing is loaded from those companies when the page opens and nothing is sent until you click.",
     "When you click, the app or network you chose receives the page address and an introductory text, never your answers. From then on, each service's own privacy policy applies."], []))
 PRIVACY["updated"] = "Updated on 28 November 2026."
+
+# ---------------------------------------------------------------------------
+# Notices (2026-12-05): the general one goes on About (#notice), summarised on the home page and in llms; each test has its own, right under the tool.
+# Each block of the general notice: (title, [paragraphs], [list items]).
+# ---------------------------------------------------------------------------
+NOTICE = dict(
+    title="Important notice", lead="Read this before using the tests.",
+    label="Notice", more="Full notice and where to get help", footer="Notice",
+    home=("This site is educational and reflective content, for adults. It is not a diagnosis and does not replace a psychologist, a sex therapist, a doctor or a lawyer: "
+          "if you need help, see a professional. In cases of violence or an abusive relationship, get help and report it: "
+          "call your local emergency number or a domestic violence helpline."),
+    blocks=[
+        ("What this site is", ["The Love Theory is educational and reflective content about love, relationships and sexuality, made for adults. "
+                               "The tests give back what you yourself answered, in an organised form. They are not validated clinical instruments, and the results are not a diagnosis, a report or proof of anything."], []),
+        ("What it is not", ["Nothing here is psychological, medical, sexological or legal advice, and nothing here replaces seeing a professional. "
+                            "The site does not know your story and cannot tell you what to do with your life or your relationship."], []),
+        ("When to see a professional", [], [
+            "Emotional distress that does not pass: a psychologist or a psychiatrist.",
+            "Conflicts that keep repeating in the couple: a couples therapist.",
+            "Sexual difficulties, pain, or questions about desire and pleasure: a doctor or a sex therapist.",
+            "Prevention, contraception, infections and tests: a health professional.",
+            "Separation, custody, support, protection orders: a lawyer or your local legal aid service."]),
+        ("Violence and abusive relationships", ["Assault, threats, constant humiliation, control over your money, your phone or whom you talk to, and sex without consent "
+                                                "are violence, not a couple's problem. Do not wait for a test to confirm it: get help and report it."], [
+            "In immediate danger, call your local emergency number: 911 in the US and Canada, 999 in the UK, 000 in Australia, 112 in the European Union, 190 in Brazil.",
+            "Domestic violence helplines: 1-800-799-7233 in the US; 0808 2000 247 in the UK; 1800 737 732 in Australia; 180 in Brazil.",
+            "If you witness or know of violence against someone else, you can report it through the same channels.",
+            "Elsewhere, look up the emergency services and the helplines of your country."]),
+        ("If you are thinking of hurting yourself", ["Talk to someone now: 988 in the US and Canada; Samaritans on 116 123 in the UK and Ireland; Lifeline on 13 11 14 in Australia; CVV on 188 in Brazil. "
+                                                     "In an emergency, call your local emergency number or go to an emergency room."], []),
+        ("Sex: consent, health and the law", ["The sexual content is for people aged 18 or over. No practice mentioned is a recommendation or an encouragement. "
+                                              "Every practice requires the free consent of everyone involved, which can be withdrawn at any moment, and care for health. "
+                                              "Laws change from country to country: find out what applies where you are."], []),
+        ("Responsibility", ["The content is offered as is, for educational purposes. What you do with it, and the decisions you make from it, are your choice and your responsibility. "
+                            "Despite careful review, there may be mistakes or outdated information."], []),
+    ],
+    tools=dict(
+        scale="The Love Scale is a portrait of what you feel today, made from your own answers. It does not assess the other person, does not say whether the relationship is healthy and does not replace psychological care. If what showed up here worries you or hurts, talk to a psychologist.",
+        couple="The Couple Test shows where your answers differ. It does not say who is right and does not replace couples therapy: if the differences turn into constant fighting, see a couples therapist. If there is fear, control, threats or assault, that is not a matter for a test: call a domestic violence helpline, or your local emergency number.",
+        selflove="Self Love does not measure self-esteem and does not diagnose depression, anxiety or any disorder. If sadness, guilt or self-criticism are constant and get in the way of your life, see a psychologist or a psychiatrist. If you are thinking of hurting yourself or ending your life, call a crisis line now (988 in the US and Canada, 116 123 in the UK, 13 11 14 in Australia) or go to an emergency room.",
+        selfdiscover="Self Discover is an exercise in reflection. It diagnoses nothing and does not define your sexual orientation, your gender identity or any other label: the one who says who you are is you. If these questions bring distress, see a psychologist you trust. If you face rejection or violence because of them, the helplines in the full notice can guide you.",
+        stay="Stay or Go organises your reasons. It does not decide for you and is not psychological or legal advice. Separation, custody, housing and money call for a lawyer or your local legal aid service, and a psychologist helps you get through the process. If there is violence, threats or control, your safety comes first: call a domestic violence helpline, or your local emergency number.",
+        limits="Limits is for talking about agreements between adults. The result does not say what is right, does not prove cheating and is not a legal agreement. A limit is something agreed, not imposed: if the other person controls whom you talk to, your phone, your money or your clothes, that is a sign of an abusive relationship, and a domestic violence helpline can guide you.",
+        spark="Keep the Spark is a list of ideas for adults, and nothing in it is a recommendation. Only what everyone involved wants counts, and anyone can change their mind at any moment. Sexual difficulties that persist, such as pain or lack of desire, call for a doctor or a sex therapist; conflicts that keep repeating, for a couples therapist. The list replaces none of them.",
+        lovelist="The Love Bucketlist is a wish list, not a standard of what a relationship must have. Not having lived an item is not a failure, and no item counts as advice for your life. If loneliness or comparing yourself with others brings distress, a psychologist can help.",
+        sexlist="The Sexual Bucketlist is a list for adults, and no item is a recommendation or an encouragement. Every practice requires the consent of everyone involved, which can be withdrawn at any moment, as well as care for health and respect for the law where you are; the choice and the risk belong to whoever does it. Sexual health questions are for a doctor, and sexual difficulties for a sex therapist. If someone forced or pressured you into a sexual act, that is violence: call a helpline, or your local emergency number.",
+        myths="Sexual Mythology is sex education in general terms. It is not medical, psychological or legal advice: laws change from country to country, and the explanations summarise subjects that have exceptions. For symptoms, prevention, contraception and tests, see a health professional; for a concrete legal case, a lawyer or your local legal aid service. If you have suffered sexual violence, it is not your fault: get medical care as soon as you can and call a helpline.",
+        myflags="A flag is a sign to watch. It is not a diagnosis of the other person and, on its own, does not prove abuse. Several red signs together, or being afraid of the person you are with, call for real help: talk to a psychologist and, if there are threats, control or assault, call a domestic violence helpline, or your local emergency number.",
+    ),
+)
