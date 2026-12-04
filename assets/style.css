@@ -2,7 +2,7 @@
 :root {
   --paper: #f7efe7; --paper-2: #fbf6f1; --ink: #2a1d2c; --ink-2: #5b4a5e; --ink-3: #65536a;
   --pink: #f3b4cc; --pink-2: #f8d2e0; --pink-deep: #d8408f; --magenta: #b8236f; --magenta-d: #9c1c5e;
-  --lilac: #cdb9e6; --lilac-2: #e4d8f2; --blue: #9fb0d4; --blue-2: #c7d2e8; --olive: #6d7f4c; --olive-2: #8a9a69; --cream: #fff7ee;
+  --lilac: #cdb9e6; --lilac-2: #e4d8f2; --blue: #9fb0d4; --blue-2: #c7d2e8; --olive: #6d7f4c; --olive-2: #8a9a69; --mint: #cfe6d4; --cream: #fff7ee;
   --line: var(--ink); --shadow: 4px 4px 0 var(--ink);
   --r: 14px; --gut: 20px; --max: 1140px; --bvbar-h: 36px;
   --script: "Caveat", "Segoe Script", cursive; --serif: "DynaPuff", "Comic Sans MS", cursive; --sans: "DM Sans", system-ui, sans-serif;
@@ -136,7 +136,8 @@ a.card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink
 .petal::before { content: ""; position: absolute; top: -14px; left: -1.5px; width: 42%; height: 16px; background: inherit; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 8px 8px 0 0; }
 .petal:nth-child(1) { transform: rotate(-1.5deg); } .petal:nth-child(2) { background: var(--lilac-2); transform: rotate(1deg); }
 .petal:nth-child(3) { background: var(--blue-2); transform: rotate(-.8deg); } .petal:nth-child(4) { background: var(--cream); transform: rotate(1.3deg); }
-.petal:nth-child(5) { background: var(--olive-2); color: var(--ink); transform: rotate(-1deg); }
+/* quinto cartão do grupo: verde-menta pastel, da mesma família de tons do lilás e do azul claros */
+.petal:nth-child(5) { background: var(--mint); transform: rotate(-1deg); }
 .petal:nth-child(6) { background: #fff; transform: rotate(.9deg); }
 .petal:nth-child(7) { background: var(--pink); transform: rotate(-1.2deg); }
 .petal:nth-child(8) { background: var(--lilac-2); transform: rotate(1.1deg); } .petal:nth-child(9) { background: var(--cream); transform: rotate(-.9deg); }
@@ -156,7 +157,6 @@ table.balance td:first-child { font-size: 14px; }
 table.balance select { padding: 6px 8px; font-size: 13px; width: auto; box-shadow: none; }
 .petal:hover { transform: translate(-2px, -3px) rotate(0); box-shadow: 6px 6px 0 var(--ink); }
 .petal .k { font-family: var(--script); font-size: 20px; font-weight: 700; color: var(--magenta); }
-.petal:nth-child(5) .k { color: var(--ink); }
 .petal h3 { margin: 2px 0 8px; }
 .petal p { font-size: 15px; margin: 0 0 14px; opacity: .92; }
 .petal .go { margin-top: auto; font-weight: 700; font-family: var(--serif); }
