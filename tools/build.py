@@ -313,7 +313,7 @@ class Site:
     def build_home(self):
         D, P, PG, H = self.D, self.P, self.D.PAGES, self.D.HOME
         byk = {t["key"]: t for t in D.TOOLS}
-        missing = [k for k in list(byk) + ["first-card", "privacy"] if not os.path.exists(os.path.join(ROOT, "assets", "icons", k + ".svg"))]
+        missing = [k for k in list(byk) + ["privacy"] if not os.path.exists(os.path.join(ROOT, "assets", "icons", k + ".svg"))]
         assert not missing, f"falta o ícone em assets/icons: {missing}"
         ic = lambda k, n=84, lazy=True: f'<img class="ic" src="/assets/icons/{k}.svg?v={BUILT}" alt="" width="{n}" height="{n}"{" loading=lazy" if lazy else ""} decoding="async">'
         petal = lambda t, wide=False: f'<a class="petal{" wide" if wide else ""}" href="{P[t["key"]]}"><span class="k">{e(t["kicker"])}</span><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p><span class="petal-foot"><span class="go">{e(PG["open"])}</span>{ic(t["key"], 130 if wide else 84)}</span></a>'
@@ -331,9 +331,9 @@ class Site:
 <div class="hero-card"><span class="tape r"></span>
 <div class="win hero-win"><div class="win-bar"><i></i><i></i><i></i><span>{e(PG["studio"])}</span></div><div class="win-body">
 <div class="hero-txt"><p class="kicker">{e(H["kicker"])}</p><h1>{e(H["title"])}</h1><p class="sub">{e(H["title2"])}</p><p class="lead">{e(H["lead"])}</p>
-<a class="pill" href="#tools">{e(PG["oval_caption"])}</a></div>
-<img class="hero-arch" src="/assets/art/hero-arch.svg?v={BUILT}" alt="" width="244" height="332" decoding="async"></div></div>
-<img class="hero-sticker" src="/assets/icons/first-card.svg?v={BUILT}" alt="" width="170" height="170" decoding="async"></div>
+<a class="btn" href="{P['scale']}">{e(PG["do_scale"])}</a></div>
+<img class="hero-art" src="/assets/art/hero-mirror.svg?v={BUILT}" alt="" width="276" height="374" decoding="async"></div></div>
+<img class="hero-sticker" src="/assets/icons/theory.svg?v={BUILT}" alt="" width="170" height="170" decoding="async"></div>
 <div class="lace-card tx-lace"><div class="in">{ic("privacy", 84, False)}<div><h2>{e(H["privacy"].split(".")[0])}</h2><p>{e(H["privacy"])} <a href="{P['privacy']}">{e(PG['privacy_link'])} →</a></p><p class="adult-note"><span class="tag adult">{e(PG['adult_tag'])}</span> {e(H['adult'])}</p></div></div></div>
 </section>'''
         body += self.section(PG["tools_title"], tools, sid="tools")

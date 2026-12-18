@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ilustrações da home, desenhadas em SVG com a paleta do site: o arco do hero e a polaroid do bloco da teoria.
+"""Ilustrações da home, desenhadas em SVG com a paleta do site: o espelho do hero e a polaroid do bloco da teoria.
 O build grava cada uma em assets/art/. Os ícones das pastinhas não saem daqui: são os arquivos de assets/icons/."""
 import math
 
@@ -42,19 +42,24 @@ def tube(d, color, w):
             f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-# ------------------------------------------------------------------ hero: arco com o coração
-def hero_arch():
-    outer = "M14 318V118a104 104 0 0 1 208 0v200z"
-    inner = "M32 300V120a86 86 0 0 1 172 0v180z"
-    return (f'<svg viewBox="0 0 244 332" {A}><defs><radialGradient id="lt-arch-g" cx="50%" cy="62%" r="62%">'
-            f'<stop offset="0" stop-color="#efe6fa"/><stop offset="1" stop-color="{LI}"/></radialGradient></defs>'
-            f'<path d="{outer}" transform="translate(7 7)" fill="{INK}"/>'
-            f'<path d="{outer}" fill="{CR}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-            f'<path d="{inner}" fill="url(#lt-arch-g)" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
-            + rays(118, 206, 58, 84, 14, CR, 3.4)
-            + heart(118, 206, 78, PD, 3)
-            + f'<path d="M93 196c1-9 7-15 15-16" fill="none" stroke="{W}" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>'
-            + spark(118, 104, 24, W, 0) + spark(170, 150, 9, INK, 0) + f'<circle cx="64" cy="150" r="3" fill="{W}"/><circle cx="178" cy="128" r="2.2" fill="{INK}"/>'
+# ------------------------------------------------------------------ hero: espelho de mão com o coração
+def hero_mirror():
+    handle = "M-15 92C-13 128-12 166-13 204a13 13 0 0 0 26 0C12 166 13 128 15 92z"
+    shape = lambda fill, st: (f'<path d="{handle}" fill="{fill}" {st}/><ellipse rx="82" ry="104" fill="{fill}" {st}/>')
+    line = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round"'
+    turn = 'transform="translate(150 148) rotate(18)"'
+    return (f'<svg viewBox="0 0 276 374" {A}><defs><linearGradient id="lt-mir-g" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="#efe6fa"/><stop offset="1" stop-color="{LI}"/></linearGradient></defs>'
+            f'<g transform="translate(7 7)"><g {turn}>{shape(INK, f'stroke="{INK}" stroke-width="3"')}</g></g>'
+            f'<g {turn}>{shape(CR, line)}'
+            f'<path d="M-12 118h24" {S} stroke-width="2.4"/>'
+            f'<ellipse rx="64" ry="86" fill="url(#lt-mir-g)" stroke="{INK}" stroke-width="2.5"/>'
+            + heart(0, 2, 74, "#efe6fa", 3.6, 0, MGD)
+            + f'<g fill="none" stroke="{W}" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M-44-34c4-16 13-28 26-36"/><path d="M-50-8c0-4 0-7 1-10"/></g>'
+            + spark(34, -52, 9, W, 0) + spark(-30, 54, 6, W, 0) + '</g>'
+            f'<g {S} stroke-width="3"><path d="M52 62l-13-17"/><path d="M36 78L16 68"/><path d="M72 50l-5-19"/></g>'
+            + spark(244, 96, 13, W, 1.8) + spark(34, 262, 15, W, 1.8) + spark(232, 250, 8, INK, 0)
+            + f'<circle cx="20" cy="150" r="3" fill="{INK}"/><circle cx="252" cy="176" r="3.4" fill="{W}" stroke="{INK}" stroke-width="1.6"/>'
             + '</svg>')
 
 
@@ -97,4 +102,4 @@ def polaroid():
             f'<g {S} stroke-width="2.6"><path d="M296 24l8-16"/><path d="M304 36l16-9"/><path d="M308 50l14 1"/></g></svg>')
 
 
-FILES = {"hero-arch.svg": hero_arch, "polaroid.svg": polaroid}
+FILES = {"hero-mirror.svg": hero_mirror, "polaroid.svg": polaroid}
