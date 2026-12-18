@@ -5,7 +5,7 @@ import os, sys, json, html, datetime, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import data_en, data_pt
+import data_en, data_pt, art
 
 SITE = "https://lovetheory.biblioverse.org"
 HOST = "lovetheory.biblioverse.org"
@@ -313,21 +313,30 @@ class Site:
     def build_home(self):
         D, P, PG, H = self.D, self.P, self.D.PAGES, self.D.HOME
         byk = {t["key"]: t for t in D.TOOLS}
-        petal = lambda t: f'<a class="petal" href="{P[t["key"]]}"><span class="k">{e(t["kicker"])}</span><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p><span class="go">{e(PG["open"])}</span></a>'
+        missing = [k for k in list(byk) + ["first-card", "privacy"] if not os.path.exists(os.path.join(ROOT, "assets", "icons", k + ".svg"))]
+        assert not missing, f"falta o ícone em assets/icons: {missing}"
+        ic = lambda k, n=84, lazy=True: f'<img class="ic" src="/assets/icons/{k}.svg?v={BUILT}" alt="" width="{n}" height="{n}"{" loading=lazy" if lazy else ""} decoding="async">'
+        petal = lambda t, wide=False: f'<a class="petal{" wide" if wide else ""}" href="{P[t["key"]]}"><span class="k">{e(t["kicker"])}</span><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p><span class="petal-foot"><span class="go">{e(PG["open"])}</span>{ic(t["key"], 130 if wide else 84)}</span></a>'
         tgroups = [(PG["theory_group"], ["theory"])] + [(label, [k for k in ks if k in byk]) for label, ks in D.NAV_GROUPS]
         gids = ["tools-theory", "tools-me", "tools-someone", "tools-two"]   # âncoras iguais nas duas línguas
         assert len(gids) == len(tgroups)
         toc = "".join(f'<a href="#{g}">{e(label)}</a>' for g, (label, _) in zip(gids, tgroups))
         assert sorted(k for _, ks in tgroups for k in ks) == sorted(byk), "toda ferramenta da home precisa estar num grupo"
-        tools = "".join(f'<h3 class="petal-group" id="{g}">{e(label)}</h3><div class="petals">{"".join(petal(byk[k]) for k in ks)}</div>' for g, (label, ks) in zip(gids, tgroups))
-        body = f'''<section class="collage">
-<div class="win hero-win tilt-l"><div class="win-bar"><i></i><i></i><i></i><span>{e(PG["studio"])}</span></div><div class="win-body">
-<p class="kicker">{e(H["kicker"])}</p><h1>{e(H["title"])}</h1><p class="sub">{e(H["title2"])}</p><p class="lead">{e(H["lead"])}</p>
-<div class="row" style="margin-top:22px"><a class="btn" href="{P['scale']}">{e(PG["do_scale"])}</a><a class="btn ghost" href="{P['theory']}">{e(PG["read_theory"])}</a></div></div></div>
-<div class="frame-card tx-stitch tilt-r"><span class="tape r"></span><nav class="oval toc" aria-label="{e(PG["toc_aria"])}">{toc}</nav><p class="cap">{e(PG["oval_caption"])}</p></div>
-<div class="lace-card tx-lace tilt-l"><span class="tape"></span><div class="in"><h2>{e(H["privacy"].split(".")[0])}</h2><p>{e(H["privacy"])} <a href="{P['privacy']}">{e(PG['privacy_link'])} →</a></p><p class="adult-note"><span class="tag adult">{e(PG['adult_tag'])}</span> {e(H['adult'])}</p></div></div>
+        polaroid = f'<img class="polaroid" src="/assets/art/polaroid.svg?v={BUILT}" alt="" width="330" height="352" loading="lazy" decoding="async">'
+        group = lambda g, label, ks: (f'<h3 class="petal-group" id="{g}">{e(label)}</h3>'
+                                      + (f'<div class="petals theory-row">{petal(byk["theory"], True)}{polaroid}</div>' if ks == ["theory"]
+                                         else f'<div class="petals">{"".join(petal(byk[k]) for k in ks)}</div>'))
+        tools = f'<nav class="toc-pills" aria-label="{e(PG["toc_aria"])}">{toc}</nav>' + "".join(group(g, label, ks) for g, (label, ks) in zip(gids, tgroups))
+        body = f'''<section class="hero">
+<div class="hero-card"><span class="tape r"></span>
+<div class="win hero-win"><div class="win-bar"><i></i><i></i><i></i><span>{e(PG["studio"])}</span></div><div class="win-body">
+<div class="hero-txt"><p class="kicker">{e(H["kicker"])}</p><h1>{e(H["title"])}</h1><p class="sub">{e(H["title2"])}</p><p class="lead">{e(H["lead"])}</p>
+<a class="pill" href="#tools">{e(PG["oval_caption"])}</a></div>
+<img class="hero-arch" src="/assets/art/hero-arch.svg?v={BUILT}" alt="" width="244" height="332" decoding="async"></div></div>
+<img class="hero-sticker" src="/assets/icons/first-card.svg?v={BUILT}" alt="" width="170" height="170" decoding="async"></div>
+<div class="lace-card tx-lace"><div class="in">{ic("privacy", 84, False)}<div><h2>{e(H["privacy"].split(".")[0])}</h2><p>{e(H["privacy"])} <a href="{P['privacy']}">{e(PG['privacy_link'])} →</a></p><p class="adult-note"><span class="tag adult">{e(PG['adult_tag'])}</span> {e(H['adult'])}</p></div></div></div>
 </section>'''
-        body += self.section(PG["tools_title"], tools)
+        body += self.section(PG["tools_title"], tools, sid="tools")
         body += self.section(H["independence_title"], f'<div class="card big pink"><p class="lead" style="margin:0;max-width:none">{e(H["independence"])}</p></div>')
         N = D.NOTICE
         body += self.section(None, f'<aside class="notice" aria-labelledby="nt-t"><p class="notice-h" id="nt-t">{e(N["label"])}</p><p>{e(N["home"])}</p><p><a href="{P["about"]}#notice">{e(N["more"])} →</a></p></aside>')
@@ -601,6 +610,8 @@ def build_assets():
     js = open(os.path.join(ROOT, "assets", "app.js"), encoding="utf-8").read()
     write("assets/style.min.css", rcssmin.cssmin(css) if rcssmin else css)
     write("assets/app.min.js", rjsmin.jsmin(js) if rjsmin else js)
+    for name, draw in art.FILES.items():        # ilustrações da home
+        write("assets/art/" + name, draw() + "\n")
     old = os.path.join(ROOT, "assets", "data.js")
     if os.path.exists(old):
         os.remove(old)
