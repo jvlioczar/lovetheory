@@ -332,8 +332,7 @@ class Site:
 <div class="win hero-win"><div class="win-bar"><i></i><i></i><i></i><span>{e(PG["studio"])}</span></div><div class="win-body">
 <div class="hero-txt"><p class="kicker">{e(H["kicker"])}</p><h1>{e(H["title"])}</h1><p class="sub">{e(H["title2"])}</p><p class="lead">{e(H["lead"])}</p>
 <a class="btn" href="{P['scale']}">{e(PG["do_scale"])}</a></div>
-<img class="hero-art" src="/assets/art/hero-mirror.svg?v={BUILT}" alt="" width="276" height="374" decoding="async"></div></div>
-<img class="hero-sticker" src="/assets/icons/theory.svg?v={BUILT}" alt="" width="170" height="170" decoding="async"></div>
+<img class="hero-art" src="/assets/art/hero-mirror.svg?v={BUILT}" alt="" width="384" height="523" decoding="async"></div></div></div>
 <div class="lace-card tx-lace"><div class="in">{ic("privacy", 84, False)}<div><h2>{e(H["privacy"].split(".")[0])}</h2><p>{e(H["privacy"])} <a href="{P['privacy']}">{e(PG['privacy_link'])} →</a></p><p class="adult-note"><span class="tag adult">{e(PG['adult_tag'])}</span> {e(H['adult'])}</p></div></div></div>
 </section>'''
         body += self.section(PG["tools_title"], tools, sid="tools")

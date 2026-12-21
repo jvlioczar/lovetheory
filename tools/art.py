@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ilustrações da home, desenhadas em SVG com a paleta do site: o espelho do hero e a polaroid do bloco da teoria.
+"""Ilustrações da home, desenhadas em SVG com a paleta do site: a polaroid do bloco da teoria.
 O build grava cada uma em assets/art/. Os ícones das pastinhas não saem daqui: são os arquivos de assets/icons/."""
 import math
 
@@ -42,27 +42,6 @@ def tube(d, color, w):
             f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-# ------------------------------------------------------------------ hero: espelho de mão com o coração
-def hero_mirror():
-    handle = "M-15 92C-13 128-12 166-13 204a13 13 0 0 0 26 0C12 166 13 128 15 92z"
-    shape = lambda fill, st: (f'<path d="{handle}" fill="{fill}" {st}/><ellipse rx="82" ry="104" fill="{fill}" {st}/>')
-    line = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round"'
-    turn = 'transform="translate(150 148) rotate(18)"'
-    return (f'<svg viewBox="0 0 276 374" {A}><defs><linearGradient id="lt-mir-g" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="#efe6fa"/><stop offset="1" stop-color="{LI}"/></linearGradient></defs>'
-            f'<g transform="translate(7 7)"><g {turn}>{shape(INK, f'stroke="{INK}" stroke-width="3"')}</g></g>'
-            f'<g {turn}>{shape(CR, line)}'
-            f'<path d="M-12 118h24" {S} stroke-width="2.4"/>'
-            f'<ellipse rx="64" ry="86" fill="url(#lt-mir-g)" stroke="{INK}" stroke-width="2.5"/>'
-            + heart(0, 2, 74, "#efe6fa", 3.6, 0, MGD)
-            + f'<g fill="none" stroke="{W}" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M-44-34c4-16 13-28 26-36"/><path d="M-50-8c0-4 0-7 1-10"/></g>'
-            + spark(34, -52, 9, W, 0) + spark(-30, 54, 6, W, 0) + '</g>'
-            f'<g {S} stroke-width="3"><path d="M52 62l-13-17"/><path d="M36 78L16 68"/><path d="M72 50l-5-19"/></g>'
-            + spark(244, 96, 13, W, 1.8) + spark(34, 262, 15, W, 1.8) + spark(232, 250, 8, INK, 0)
-            + f'<circle cx="20" cy="150" r="3" fill="{INK}"/><circle cx="252" cy="176" r="3.4" fill="{W}" stroke="{INK}" stroke-width="1.6"/>'
-            + '</svg>')
-
-
 # ------------------------------------------------------------------ polaroid com o coração anatômico (bloco da teoria)
 def anatomical_heart():
     body = "M-2 64C-34 52-58 24-54-6c2-18 16-30 32-24 9-11 30-13 43-2 20 0 34 18 32 42-2 26-26 46-55 54z"
@@ -102,4 +81,5 @@ def polaroid():
             f'<g {S} stroke-width="2.6"><path d="M296 24l8-16"/><path d="M304 36l16-9"/><path d="M308 50l14 1"/></g></svg>')
 
 
-FILES = {"hero-mirror.svg": hero_mirror, "polaroid.svg": polaroid}
+# O espelho do hero (assets/art/hero-mirror.svg) não sai daqui: é a ilustração original vetorizada por tools/vetor/.
+FILES = {"polaroid.svg": polaroid}
