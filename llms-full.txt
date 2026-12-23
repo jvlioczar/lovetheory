@@ -82,7 +82,7 @@ How much the person occupies my mental space.
 
 Frequency of thought; Euphoria in their presence, withdrawal in their absence; Idealization (I see more than there is); Urgency (I need to see them soon); Curiosity, fascination (I want to know everything); Obsession (limerence).
 
-Passion is the property time knocks down hardest: the intense phase lasts 12 to 30 months in most studies. That isn't love ending; it's passion giving way to the rest. See the page on time.
+Passion is the property time tends to knock down hardest: the obsessive intensity of the beginning usually gives way. That isn't love ending; it's passion giving way to the rest. See the page on time.
 
 Where it comes from: Attraction plus novelty; Limerence (a void of mine filled by the person); Intermittence (the person vanishes and returns, and that is addictive); Prohibition; Neediness (hunger for a bond pointed at someone).
 Aggressive expression: Declares, insists, shows up unannounced. Peaceful expression: Thinks about it all the time and says nothing; follows from afar.
@@ -104,7 +104,7 @@ The warmth.
 
 Tenderness, fondness; Wanting to care; Missing them, longing; Comfort in their presence (I rest near them); Non-sexual touch; Compassion, empathy (I suffer with them).
 
-Affection is the property that rises over time when the bond survives the fall of passion. It's what stays.
+Affection is the property that can keep growing when the bond survives the fall of passion. It does not grow on its own: it asks for care.
 
 Where it comes from: Real, built affection; Habit and familiarity (the comfort of the known); Pity (downward compassion); Gratitude; Duty (I care because I must).
 Aggressive expression: Hugs, cares in front of everyone, solves things. Peaceful expression: Cares in silence, in the details, without announcing.
@@ -312,12 +312,12 @@ Every value passes through the filter of the person answering. The site explains
 
 Time is not only a property; it is a force acting on all the others, and it acts hardest on Passion. It is the part of love most people mistake for it's over.
 
-- Passion falls. The intense passion phase lasts 12 to 30 months in most studies. The brain habituates to the predictable; what fires dopamine is novelty.
-- Affection, Intimacy, Trust and Commitment rise, if the bond survives the fall. It is the passage from passionate to companionate love.
+- Passion falls. The obsessive intensity of the beginning tends to fall. Estimates vary: for limerence, 18 months to 3 years is the range usually cited. It is an average, not a rule: a review of 25 studies found that romantic love without the obsession can last in long relationships.
+- Affection, Intimacy, Trust and Commitment can grow, if the bond survives the fall and is cared for. It is the passage from passionate to companionate love, and it is not automatic: one study found that time wore down both.
 - The wish to be together is a sum: Passion, Affection (comfort) and Compatibility of daily life. Monotony erodes all three in different ways: it takes the novelty out of Passion, turns comfort into boredom and reduces daily life to logistics: bills, children, schedules.
 - Possession and Dependence can rise out of habit even while Passion falls: that is staying together by inertia.
 
-- Shared novelty. Doing new things together. Couples who do new and exciting activities together report more satisfaction and more attraction than those who do pleasant but familiar ones (Aron, 2000). The ingredient is novelty, not pleasure.
+- Shared novelty. Doing new things together. In a 1993 experiment, 53 couples were followed for 10 weeks: those who did exciting activities ended more satisfied than those who did merely pleasant ones. In laboratory studies from 2000, a new and arousing task improved how couples saw the relationship. Being pleasant is not enough: the activity has to stimulate.
 - Creativity and play. Humor, games, surprise. Inventing rituals instead of only repeating the existing ones.
 - Diversifying. Places, topics, people, roles. Learning something together, traveling, changing the scenery, swapping who decides.
 - Autonomy that feeds desire. Desire needs distance, mystery and seeing the other in their own world, shining away from you (Perel). Total fusion kills Passion; separate lives that meet keep it alive.
@@ -331,7 +331,7 @@ Nobody measures eighteen properties before deciding whether to let someone in. W
 
 - [red] Speaks badly of every ex: character; when there was real abuse; then it is not a flag, it is an account
 - [green] Treats well those who can give them nothing: character; when it is a performance for an audience
-- [red] Looks at the other's phone: dynamic; when the two agreed on it
+- [red] Looks at the other's phone: dynamic; when both freely agreed, it goes both ways, and either can take it back
 - [green] Apologizes and changes: character; when they apologize and don't change: then it is red
 - [red] Isolates the person from their friends: dynamic; almost never false
 - [green] Celebrates the other's achievements without competing: character; rarely false
@@ -354,7 +354,7 @@ A type is a region of the portrait space: a recognizable pattern of high and low
 - Philia (Greek): Friendship: high Compatibility, Trust and Openness, Attraction near zero, low Possession.
 - Storge (Greek): Family love: Affection, Commitment and long time. It needs neither admiration nor attraction.
 - Agape (Greek): High Support and Affection without expecting a return. The love that gives.
-- Ludus (Greek): Attraction and light company, zero Commitment. Love as a game.
+- Ludus (Latin): Attraction and light company, zero Commitment. Love as a game.
 - Pragma (Greek): Commitment, Investment and Compatibility with low Passion. The love that chooses and builds.
 - Mania (Greek): High Passion, Possession and Dependence. The love that consumes.
 - Consummate love (Sternberg): High Intimacy, Passion and Commitment at the same time. Rare and unstable; time usually moves one of the three.
@@ -380,7 +380,7 @@ It is the most visible modulator and the worst explained. The scope here is what
 - Libido and intensity: Vary between people and over time. Not a defect.
 - Kink, fetish, preferences: Consensual, common, a sub-property of Attraction, and not a separate chapter of the person.
 - Monogamy as orientation or as choice: Open debate. The site presents both sides and does not decide for you.
-- Fisher's three systems: Lust, romantic attraction and attachment can run separately, toward different people at the same time. It is the biological explanation for much of the confusion the Couple Test reveals.
+- Fisher's three systems: In Fisher's hypothesis, lust, romantic attraction and attachment can run separately, toward different people at the same time. It would help explain part of the confusion the Couple Test may reveal.
 
 ## What has already been said
 
@@ -395,21 +395,21 @@ It is the most visible modulator and the worst explained. The scope here is what
 - The three systems, Helen Fisher: Lust, attraction and attachment as separate circuits.
 - Limerence, Dorothy Tennov (1979): The shadow of Passion.
 - Evolutionary jealousy, David Buss: Why jealousy exists; the property root seen through biology. Sex differences contested.
-- Types of jealousy, White and Mullen (1989): Reactive, anxious, possessive: three roots of the model case.
+- Types of jealousy, Buunk (1997): Reactive, anxious, possessive (also called preventive): three roots of the model case.
 - Equifinality and multifinality, Cicchetti and Rogosch (1996): Different roots, same value; same root, different behaviors.
 - Aggression as a trait, Buss and Perry (1992): The main expression trait.
 - The Four Horsemen, John Gottman: Criticism, contempt, defensiveness, stonewalling: the Shadows of the relationship.
-- Heuristics and biases, Kahneman and Tversky: Why flags fail: halo, availability, representativeness.
+- Heuristics and biases, Tversky and Kahneman; halo effect, Thorndike (1920): Why flags fail: halo, availability, representativeness.
 - The Art of Loving, Erich Fromm (1956): Love as action and skill: care, responsibility, respect, knowledge.
 - All About Love, bell hooks (2000): Love as a verb.
 - Self-compassion, Kristin Neff: Basis of Self Love.
 - Parasocial relationships, Horton and Wohl (1956); McCutcheon: Basis of fan love.
 - Types of friendship, Aristotle, Nicomachean Ethics: Utility, pleasure, virtue.
 - Kinsey Scale, Kinsey (1948): The orientation slider of Self Discover.
-- Klein Sexual Orientation Grid, Fritz Klein (1985): Orientation across several dimensions and over time.
+- Klein Sexual Orientation Grid, Fritz Klein (1978; article in 1985): Orientation across several dimensions and over time.
 - Experiences in Close Relationships, Brennan, Clark and Shaver (1998): Anxiety and avoidance as two attachment sliders.
 - Self-expansion model, Aron et al. (2000): Shared novelty sustains Passion.
-- Hedonic adaptation, Brickman and Campbell (1971): Why Passion falls: the brain habituates.
+- Hedonic adaptation, Brickman and Campbell (1971): One explanation for why Passion tends to fall: we get used to what repeats.
 - Mating in Captivity, Esther Perel (2006): Desire needs distance and mystery.
 - Social network approval, Sprecher and Felmlee; Sinclair et al. (2014): What people say about us predicts duration; the Romeo and Juliet effect did not replicate.
 - Love languages, Gary Chapman: Popular; weak evidence (Impett et al., 2024).
@@ -857,13 +857,13 @@ What you do when it is not about you: someone runs down your partner, someone is
 - Cultural script: What culture teaches us to feel and to perform: jealousy as proof of love, for instance.
 - Jealousy and envy: Jealousy is triangular (me, them, a third party) and fears losing what it has. Envy is a pair (me and whoever has what I want).
 - Compersion: Feeling joy at a partner's joy with someone else. The inverse of jealousy.
-- Sunk cost: Continuing because you've invested too much to leave (Rusbult). The most common reason to stay and the one least tied to love.
+- Sunk cost: Continuing because you've invested too much to leave. Close to what Rusbult calls investment. It holds people in a bond without being love.
 - Idealization: Seeing more than there is. Passion disguised as admiration; high expectation is the raw material.
-- Limerence: The state of obsession with someone, with euphoria, withdrawal and idealization (Tennov). The shadow of Passion; lasts 12 to 30 months.
+- Limerence: The state of obsession with someone, with euphoria, withdrawal and idealization (Tennov). The shadow of Passion; it is said to last 18 months to 3 years on average, and it can last longer.
 - Intermittence: Vanishing and coming back. Rekindles Passion through anxiety, not desire; addictive and erodes Trust. The toxic version of novelty.
 - Intermittent reinforcement: The mechanism behind intermittence: unpredictable reward holds more than constant reward.
-- Hedonic adaptation: The brain habituates to the predictable. That's why Passion falls.
-- Self-expansion: Doing new things together sustains attraction (Aron). The ingredient is novelty, not pleasure.
+- Hedonic adaptation: We get used to what repeats. It is one explanation for why Passion tends to fall.
+- Self-expansion: Doing new and exciting things together goes with more satisfaction in the relationship (Aron). Being merely pleasant is not enough.
 - The four horsemen: Criticism, contempt, defensiveness and stonewalling: the four patterns that, for Gottman, best predict the end.
 - Stonewalling: Shutting down and no longer responding during conflict. The peaceful expression of anger.
 - Bids for attention: The small gestures that ask for a response through the day. Answering them is what, for Gottman, keeps the bond.
@@ -948,7 +948,6 @@ What you do when it is not about you: someone runs down your partner, someone is
 - Reasons of prison: Habit, fear of being alone, duty, money, sunk cost, hope of change, fear of what people will say, not knowing who I would be.
 - Reasons of responsibility: Children. Legitimate, and neither love nor prison.
 - Repair: What happens after the break: naming, acknowledging, changing. A single betrayal only resolves with real repair, accepted by both.
-- Sexual coercion: Pressuring, insisting after a no, treating sex as an obligation. A red line from the first time.
 - Coercive control: Controlling money, phone, clothes, whom one talks to; isolating from friends and family. A red line.
 - Manipulation: Making the other doubt themselves, emotional blackmail, guilt as a weapon. A red line.
 - Sex education: What one knows, from reliable sources, about the body, pleasure, consent, contraception and sexually transmitted infections. An extra slider in Self Discover: it does not measure experience.
@@ -964,7 +963,7 @@ What you do when it is not about you: someone runs down your partner, someone is
 - Edging: Getting close to orgasm and backing off, several times, to prolong and intensify it.
 - Shared novelty: What routine wears out and Passion asks for. In Aron's experiments (2000), couples who did new and exciting activities together reported better relationship quality; the self-expansion model proposes that this counters boredom.
 - Unwanted sexual touching: Performing a sexual act on someone without their consent, such as groping or rubbing against them. A crime in many countries.
-- Sexual coercion: Getting sex through insistence, blackmail, threat or guilt. There is no physical force, and still the yes is not free.
+- Sexual coercion: Getting sex through pressure, insistence after a no, blackmail, threat or guilt. Even without physical force, the yes is not free. A red line from the first time.
 - Stealthing: Secretly removing the condom during sex. It violates consent, which was for protected sex.
 - Arousal non-concordance: The body can respond (erection, lubrication) without the person desiring or consenting. A body response is not consent.
 - Orgasm gap: In sex between a man and a woman, women have orgasms less often than men. Studies point to the script centred on penetration, not the body.
@@ -999,6 +998,9 @@ Assault, threats, constant humiliation, control over your money, your phone or w
 - In immediate danger, call your local emergency number: 911 in the US and Canada, 999 in the UK, 000 in Australia, 112 in the European Union, 190 in Brazil.
 - Domestic violence helplines: 1-800-799-7233 in the US; 0808 2000 247 in the UK; 1800 737 732 in Australia; 180 in Brazil.
 - If you witness or know of violence against someone else, you can report it through the same channels.
+- Men in the UK: Men's Advice Line, 0808 8010327, Monday to Friday, 10am to 5pm.
+- In the US you can also text START to 88788; in Australia, text 0458 737 732.
+- Internet use can be monitored. If the person has access to your phone or computer, call, or use another device.
 - Elsewhere, look up the emergency services and the helplines of your country.
 
 ### If you are thinking of hurting yourself

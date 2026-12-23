@@ -18,7 +18,7 @@ Em vez de perguntar se você ama alguém, a teoria pergunta o que você sente po
 
 Três ideias sustentam o resto. A primeira: as propriedades são independentes. Dá para amar sem admirar, confiar sem desejar, investir muito em quem retribui pouco, e nenhuma dessas combinações é um amor incompleto. A segunda: tudo muda. O retrato é datado, e comparar retratos no tempo faz parte do método. A terceira: o mesmo valor pode ter raízes diferentes. Ciúme por medo de perder e ciúme por se sentir dono marcam igual numa escala, mas pedem conversas opostas; por isso a teoria olha também de onde cada valor vem e como ele aparece para o outro.
 
-Daí vem a tese que dá nome ao site: dizemos quem somos pelas pessoas que mantemos por perto. Quando você compara os retratos de várias pessoas, o que se repete diz menos sobre elas e mais sobre você: o que você busca, o que você aceita, o que você não suporta.
+Daí vem a tese por trás do site: dizemos quem somos pelas pessoas que mantemos por perto. Quando você compara os retratos de várias pessoas, o que se repete diz menos sobre elas e mais sobre você: o que você busca, o que você aceita, o que você não suporta.
 
 A teoria conversa com o que já foi pensado sobre o amor, da teoria triangular de Sternberg ao apego de Bowlby e aos estudos de Gottman com casais, e amplia esses modelos em vez de substituí-los. Onde a evidência é fraca, o site diz. Ela não é diagnóstico nem terapia: é uma linguagem para você entender o jeito como ama, e para conversar sobre ele.
 
@@ -82,7 +82,7 @@ Quanto a pessoa ocupa meu espaço mental.
 
 Frequência de pensamento; Euforia na presença, abstinência na ausência; Idealização (vejo mais do que há); Urgência (preciso ver logo); Curiosidade, fascínio (quero saber tudo); Obsessão (limerência).
 
-A paixão é a propriedade que o tempo mais derruba: a fase intensa dura de 12 a 30 meses na maior parte dos estudos. Isso não é o amor acabando; é a paixão cedendo lugar ao resto. Veja a página sobre o tempo.
+A paixão é a propriedade que o tempo mais tende a derrubar: a intensidade obsessiva do começo costuma ceder. Isso não é o amor acabando; é a paixão cedendo lugar ao resto. Veja a página sobre o tempo.
 
 De onde vem: Atração mais novidade; Limerência (um vazio meu preenchido pela pessoa); Intermitência (a pessoa some e volta, e isso vicia); Proibição; Carência (fome de vínculo apontada para alguém).
 Expressão agressiva: Declara, insiste, aparece sem avisar. Expressão pacífica: Pensa o tempo todo e não diz; acompanha de longe.
@@ -104,7 +104,7 @@ O calor.
 
 Ternura, carinho; Vontade de cuidar; Saudade, anseio; Conforto na presença (descanso perto dela); Toque não sexual; Compaixão, empatia (sofro com ela).
 
-Afeto é a propriedade que sobe com o tempo quando o vínculo sobrevive à queda da paixão. É o que fica.
+Afeto é a propriedade que pode seguir crescendo quando o vínculo sobrevive à queda da paixão. Não cresce sozinho: pede cuidado.
 
 De onde vem: Afeto real, construído; Hábito e familiaridade (conforto do conhecido); Pena (compaixão descendente); Gratidão; Dever (cuido porque devo).
 Expressão agressiva: Abraça, cuida na frente de todos, resolve. Expressão pacífica: Cuida em silêncio, nos detalhes, sem anunciar.
@@ -291,10 +291,10 @@ Raiva aponta para propriedade; medo para perda; vergonha para comparação; ress
 
 ## Quem sente
 
-Cada valor passa pelo filtro de quem responde. O site explica os moduladores aqui, mede os principais no Autodescoberta e mede o de estado no termômetro antes de cada escala.
+Cada valor passa pelo filtro de quem responde. O site explica os moduladores aqui, mede os principais na Autodescoberta e mede o de estado no termômetro antes de cada escala.
 
 - Estilo de apego: Ansioso eleva Posse, Dependência e Paixão; evitativo rebaixa Abertura, Intimidade e a Dependência declarada; seguro lê os valores mais perto do real.
-- Personalidade: Neuroticismo eleva Posse e Sombras; extroversão eleva Compatibilidade e a necessidade de contato; abertura à experiência eleva a tolerância à novidade e rebaixa a tolerância à monotonia. As réguas basais do Autodescoberta medem isso.
+- Personalidade: Neuroticismo eleva Posse e Sombras; extroversão eleva Compatibilidade e a necessidade de contato; abertura à experiência eleva a tolerância à novidade e rebaixa a tolerância à monotonia. As réguas basais da Autodescoberta medem isso.
 - Papel de gênero: O roteiro atribuído ao gênero decide quem deve prover, cuidar, iniciar, ceder, proteger e se emocionar. Infla ou rebaixa Suporte, Proteção e Abertura sentimental; homens no papel esperado marcam saída de Abertura mais baixa.
 - Agressividade e pacificidade: Não muda quanto se sente, muda como sai: o agressivo confronta, proíbe, ataca o terceiro; o pacífico cala, evita o conflito, guarda mágoa. É o principal traço de expressão.
 - Experiências e traumas: Traição anterior rebaixa Confiança e eleva Posse; abandono eleva Dependência; abuso confunde Afeto com Medo.
@@ -312,12 +312,12 @@ Cada valor passa pelo filtro de quem responde. O site explica os moduladores aqu
 
 O tempo não é só uma propriedade; é uma força que age sobre todas as outras, e age mais forte sobre a Paixão. É a parte do amor que mais gente confunde com 'acabou'.
 
-- Paixão cai. A fase de paixão intensa dura de 12 a 30 meses na maior parte dos estudos. O cérebro se habitua ao previsível; o que dispara dopamina é a novidade.
-- Afeto, Intimidade, Confiança e Compromisso sobem, se o vínculo sobrevive à queda. É a passagem do amor apaixonado para o amor companheiro.
+- Paixão cai. A intensidade obsessiva do começo tende a cair. As estimativas variam: para a limerência, costuma-se citar de 18 meses a 3 anos. É média, não regra: uma revisão de 25 estudos mostrou que o amor romântico sem a obsessão pode durar em relações longas.
+- Afeto, Intimidade, Confiança e Compromisso podem crescer, se o vínculo sobrevive à queda e é cuidado. É a passagem do amor apaixonado para o amor companheiro, e ela não é automática: um estudo mostrou que o tempo desgastou os dois.
 - A vontade de estar junto é uma soma: Paixão, Afeto (conforto) e Compatibilidade de convívio. A monotonia corrói as três de jeitos diferentes: tira a novidade da Paixão, transforma o conforto em tédio e reduz o convívio à logística: contas, filhos, agenda.
 - Posse e Dependência podem subir por hábito mesmo com a Paixão em queda: é o ficar junto por inércia.
 
-- Novidade compartilhada. Fazer coisas novas juntos. Casais que fazem atividades novas e estimulantes juntos relatam mais satisfação e mais atração do que os que fazem atividades agradáveis mas conhecidas (Aron, 2000). O ingrediente é a novidade, não o prazer.
+- Novidade compartilhada. Fazer coisas novas juntos. Num experimento de 1993, 53 casais foram acompanhados por 10 semanas: os que fizeram atividades estimulantes terminaram mais satisfeitos do que os que fizeram atividades só agradáveis. Em estudos de laboratório de 2000, uma tarefa nova e estimulante melhorou a visão que os casais tinham da relação. Ser agradável não basta: a atividade precisa estimular.
 - Criatividade e brincadeira. Humor, jogo, surpresa. Inventar rituais em vez de só repetir os que existem.
 - Diversificar. Lugares, assuntos, pessoas, papéis. Aprender algo juntos, viajar, mudar o cenário, trocar quem decide.
 - Autonomia que alimenta o desejo. O desejo precisa de distância, mistério e de ver o outro no próprio mundo, brilhando longe de você (Perel). Fusão total mata a Paixão; vidas separadas que se encontram a mantêm.
@@ -331,7 +331,7 @@ Ninguém mede dezoito propriedades antes de decidir se deixa alguém entrar. Usa
 
 - [red] Fala mal de todos os ex: caráter; quando houve abuso real; aí não é flag, é relato
 - [green] Trata bem quem não pode lhe dar nada: caráter; quando é performance para plateia
-- [red] Olha o celular do outro: dinâmica; quando foi combinado entre os dois
+- [red] Olha o celular do outro: dinâmica; quando os dois combinaram por vontade própria, vale para os dois lados e qualquer um pode voltar atrás
 - [green] Pede desculpa e muda: caráter; quando pede desculpa e não muda: aí é red
 - [red] Isola a pessoa dos amigos: dinâmica; quase nunca é falsa
 - [green] Comemora as conquistas do outro sem competir: caráter; raramente é falsa
@@ -354,7 +354,7 @@ Um tipo é uma região do espaço de retratos: um padrão reconhecível de propr
 - Philia (grego): A amizade: Compatibilidade, Confiança e Abertura altas, Atração perto de zero, Posse baixa.
 - Storge (grego): O amor de família: Afeto, Compromisso e tempo longo. Não precisa de admiração nem de atração.
 - Agape (grego): Suporte e Afeto altos sem esperar retorno. O amor que dá.
-- Ludus (grego): Atração e convívio leve, Compromisso zero. O amor-jogo.
+- Ludus (latim): Atração e convívio leve, Compromisso zero. O amor-jogo.
 - Pragma (grego): Compromisso, Investimento e Compatibilidade com Paixão baixa. O amor que escolhe e constrói.
 - Mania (grego): Paixão, Posse e Dependência altas. O amor que consome.
 - Amor consumado (Sternberg): Intimidade, Paixão e Compromisso altos ao mesmo tempo. Raro e instável; o tempo costuma mexer num dos três.
@@ -375,12 +375,12 @@ Um tipo é uma região do espaço de retratos: um padrão reconhecível de propr
 - Orientação sexual: Hetero, homo, bi, pan, assexual (um espectro: gray-A, demissexual) e outras. Define para quem a atração sexual aponta.
 - Orientação romântica, distinta da sexual: Arromântico, birromântico e outras. Explica 'amo mas não desejo' e 'desejo mas não amo' sem patologizar.
 - Tipos de atração: Sexual, romântica, sensual, estética, platônica, intelectual. São as subpropriedades da família Atração.
-- Identidade de gênero: Fora do escopo como guia: orientação não é identidade. A régua do Autodescoberta só mede onde a pessoa se coloca.
+- Identidade de gênero: Fora do escopo como guia: orientação não é identidade. A régua da Autodescoberta só mede onde a pessoa se coloca.
 - Papel de gênero: O roteiro que a sociedade atribui a cada gênero dentro do vínculo: quem provê, cuida, inicia, cede, protege. Modula Suporte, Proteção e Abertura sentimental.
 - Libido e intensidade: Variam entre pessoas e no tempo. Não é defeito.
 - Kink, fetiche, preferências: Consensual, comum, subpropriedade de Atração, e não um capítulo à parte da pessoa.
 - Monogamia como orientação ou como escolha: Debate aberto. O site apresenta os dois lados e não decide por você.
-- Os três sistemas de Fisher: Desejo, atração romântica e apego podem rodar separados, em pessoas diferentes ao mesmo tempo. É a explicação biológica para boa parte da confusão que o Teste de Casal revela.
+- Os três sistemas de Fisher: Na hipótese de Fisher, desejo, atração romântica e apego podem rodar separados, em pessoas diferentes ao mesmo tempo. Isso ajudaria a explicar parte da confusão que o Teste de Casal pode revelar.
 
 ## O que já foi dito
 
@@ -395,22 +395,22 @@ Um tipo é uma região do espaço de retratos: um padrão reconhecível de propr
 - Os três sistemas, Helen Fisher: Desejo, atração e apego como circuitos separados.
 - Limerência, Dorothy Tennov (1979): A sombra da Paixão.
 - Ciúme evolutivo, David Buss: Por que o ciúme existe; a raiz 'propriedade' vista pela biologia. Diferenças de sexo contestadas.
-- Tipos de ciúme, White e Mullen (1989): Reativo, ansioso, possessivo: três raízes do caso-modelo.
+- Tipos de ciúme, Buunk (1997): Reativo, ansioso, possessivo (também chamado de preventivo): três raízes do caso-modelo.
 - Equifinalidade e multifinalidade, Cicchetti e Rogosch (1996): Raízes diferentes, mesmo valor; mesma raiz, comportamentos diferentes.
 - Agressividade como traço, Buss e Perry (1992): O traço de expressão principal.
 - Os Quatro Cavaleiros, John Gottman: Crítica, desprezo, defensividade, bloqueio: as Sombras da relação.
-- Heurísticas e vieses, Kahneman e Tversky: Por que as flags erram: halo, disponibilidade, representatividade.
+- Heurísticas e vieses, Tversky e Kahneman; efeito halo, Thorndike (1920): Por que as flags erram: halo, disponibilidade, representatividade.
 - A Arte de Amar, Erich Fromm (1956): Amor como ação e habilidade: cuidado, responsabilidade, respeito, conhecimento.
-- All About Love, bell hooks (2000): Amor como verbo.
+- Tudo sobre o amor, bell hooks (2000): Amor como verbo.
 - Autocompaixão, Kristin Neff: Base do Autoamor.
 - Relações parassociais, Horton e Wohl (1956); McCutcheon: Base do amor de fã.
 - Tipos de amizade, Aristóteles, Ética a Nicômaco: Utilidade, prazer, virtude.
-- Escala de Kinsey, Kinsey (1948): A régua de orientação do Autodescoberta.
-- Klein Sexual Orientation Grid, Fritz Klein (1985): Orientação em várias dimensões e no tempo.
+- Escala de Kinsey, Kinsey (1948): A régua de orientação da Autodescoberta.
+- Klein Sexual Orientation Grid, Fritz Klein (1978; artigo de 1985): Orientação em várias dimensões e no tempo.
 - Experiences in Close Relationships, Brennan, Clark e Shaver (1998): Ansiedade e evitação como duas réguas de apego.
 - Modelo de autoexpansão, Aron et al. (2000): Novidade compartilhada sustenta a Paixão.
-- Adaptação hedônica, Brickman e Campbell (1971): Por que a Paixão cai: o cérebro se habitua.
-- Mating in Captivity, Esther Perel (2006): Desejo precisa de distância e mistério.
+- Adaptação hedônica, Brickman e Campbell (1971): Uma explicação para a Paixão tender a cair: a gente se acostuma com o que se repete.
+- Sexo no cativeiro, Esther Perel (2006): Desejo precisa de distância e mistério.
 - Aprovação da rede social, Sprecher e Felmlee; Sinclair et al. (2014): O que dizem de nós prevê duração; o efeito Romeu e Julieta não se replicou.
 - Linguagens do amor, Gary Chapman: Popular; evidência fraca (Impett et al., 2024).
 
@@ -803,7 +803,7 @@ O que você faz quando não é com você: falam mal do seu par, expõem alguém,
 - Constelação: A sobreposição dos retratos de três ou mais pessoas: o que se repete em quem você mantém perto é um retrato de você.
 - Linha de corte: Uma subpropriedade de Compatibilidade que é binária, não escala: filhos, religião, lugar para viver, o que se come.
 - Termômetro de disponibilidade: Cinco itens antes da escala que medem quão aberta ou fechada para conexão a pessoa está agora. Não altera os valores; altera a leitura.
-- Mapa de si: O resultado do Self Discover: onde você está em cada régua, e onde a sociedade te presume.
+- Mapa de si: O resultado da Autodescoberta: onde você está em cada régua, e onde a sociedade te presume.
 - Presumido (regra da esquerda): Em toda régua, a posição mais à esquerda é a que a sociedade presume de alguém até prova em contrário. Não é o certo nem o comum: é o presumido.
 - Equifinalidade: Raízes diferentes chegam ao mesmo valor. Posse 7 por medo e Posse 7 por propriedade marcam igual na escala.
 - Multifinalidade: A mesma raiz produz comportamentos diferentes. O mesmo medo de perder vira escândalo num agressivo e grude silencioso num pacífico.
@@ -857,13 +857,13 @@ O que você faz quando não é com você: falam mal do seu par, expõem alguém,
 - Roteiro cultural: O que a cultura ensina a sentir e a encenar: ciúme como prova de amor, por exemplo.
 - Ciúme e inveja: Ciúme é triangular (eu, ela, um terceiro) e teme perder o que tem. Inveja é dupla (eu e quem tem o que eu quero).
 - Compersão: Sentir alegria com a alegria do parceiro com outra pessoa. O inverso do ciúme.
-- Custo afundado: Continuar porque já investiu demais para sair (Rusbult). A razão mais comum de ficar e a menos ligada ao amor.
+- Custo afundado: Continuar porque já investiu demais para sair. Próximo do que Rusbult chama de investimento. Segura a pessoa no vínculo sem ser amor.
 - Idealização: Ver mais do que há. Paixão disfarçada de admiração; expectativa alta é a matéria-prima.
-- Limerência: O estado de obsessão por alguém, com euforia, abstinência e idealização (Tennov). A sombra da Paixão; dura de 12 a 30 meses.
+- Limerência: O estado de obsessão por alguém, com euforia, abstinência e idealização (Tennov). A sombra da Paixão; costuma-se dizer que dura em média de 18 meses a 3 anos, e pode durar mais.
 - Intermitência: Sumir e voltar. Reacende a Paixão por ansiedade, não por desejo; vicia e corrói Confiança. A versão tóxica da novidade.
 - Reforço intermitente: O mecanismo por trás da intermitência: recompensa imprevisível prende mais do que recompensa constante.
-- Adaptação hedônica: O cérebro se habitua ao que é previsível. Por isso a Paixão cai.
-- Autoexpansão: Fazer coisas novas juntos sustenta a atração (Aron). O ingrediente é a novidade, não o prazer.
+- Adaptação hedônica: A gente se acostuma com o que se repete. É uma das explicações para a Paixão tender a cair.
+- Autoexpansão: Fazer coisas novas e estimulantes juntos anda com mais satisfação na relação (Aron). Ser só agradável não basta.
 - Os quatro cavaleiros: Crítica, desprezo, defensividade e bloqueio: os quatro padrões que, para Gottman, mais preveem o fim.
 - Bloqueio (stonewalling): Fechar-se e deixar de responder durante o conflito. A expressão pacífica da raiva.
 - Pedidos de atenção (bids): Os pequenos gestos que pedem resposta ao longo do dia. Atendê-los é o que, para Gottman, mantém o vínculo.
@@ -948,7 +948,6 @@ O que você faz quando não é com você: falam mal do seu par, expõem alguém,
 - Razões de prisão: Hábito, medo de ficar só, dever, dinheiro, custo afundado, esperança de que mude, medo do que vão dizer, não saber quem eu seria.
 - Razões de responsabilidade: Filhos. Legítima, e não é de amor nem de prisão.
 - Reparação: O que acontece depois da quebra: nomear, reconhecer, mudar. Uma traição única só se resolve com reparação real, aceita pelos dois.
-- Coerção sexual: Pressionar, insistir depois do não, tratar sexo como obrigação. Linha vermelha já na primeira vez.
 - Controle coercitivo: Controlar dinheiro, celular, roupa, com quem fala; isolar de amigos e família. Linha vermelha.
 - Manipulação: Fazer o outro duvidar de si, chantagem emocional, culpa como arma. Linha vermelha.
 - Educação sexual: O que se sabe, de fonte confiável, sobre corpo, prazer, consentimento, contracepção e infecções sexualmente transmissíveis. Régua extra da Autodescoberta: não mede experiência.
@@ -964,7 +963,7 @@ O que você faz quando não é com você: falam mal do seu par, expõem alguém,
 - Edging: Chegar perto do orgasmo e recuar, várias vezes, para prolongar e intensificar.
 - Novidade compartilhada: O que a rotina gasta e a Paixão pede. Nos experimentos de Aron (2000), casais que fizeram juntos atividades novas e empolgantes relataram melhora na qualidade da relação; o modelo de autoexpansão propõe que isso combate o tédio.
 - Importunação sexual: Praticar ato libidinoso contra alguém sem o consentimento da pessoa, como passar a mão ou se esfregar. No Brasil é crime desde 2018.
-- Coerção sexual: Conseguir sexo por insistência, chantagem, ameaça ou culpa. Não há força física, e mesmo assim o sim não é livre.
+- Coerção sexual: Conseguir sexo por pressão, insistência depois do não, chantagem, ameaça ou culpa. Mesmo sem força física, o sim não é livre. Linha vermelha já na primeira vez.
 - Stealthing: Tirar a camisinha escondido durante o sexo. Viola o consentimento, que valia para o sexo protegido.
 - Não concordância da excitação: O corpo pode responder (ereção, lubrificação) sem que a pessoa deseje ou consinta. Resposta do corpo não é consentimento.
 - Disparidade do orgasmo: Em relações entre homem e mulher, elas têm orgasmo com menos frequência do que eles. Os estudos apontam para o roteiro centrado na penetração, não para o corpo.
@@ -1001,6 +1000,9 @@ Agressão, ameaça, humilhação constante, controle do seu dinheiro, do seu cel
 - Disque 100: violações de direitos humanos, incluindo violência contra crianças, adolescentes, idosos, pessoas com deficiência e pessoas LGBTQIA+.
 - Delegacia da Mulher, ou qualquer delegacia, para registrar a ocorrência e pedir medida protetiva.
 - Se você presencia ou sabe de violência contra outra pessoa, também pode denunciar por esses canais.
+- O 180 também atende por WhatsApp, (61) 9610-0180, e o Disque 100 por WhatsApp, (61) 99611-0100.
+- Em Portugal: 800 202 148, linha de apoio a vítimas de violência doméstica, 24 horas, gratuita, ou SMS 3060; APAV, 116 006, dias úteis, das 8h às 23h; 112 em emergência.
+- O uso do celular e do computador pode ser vigiado. Se a pessoa tem acesso ao seu aparelho, ligue ou use outro.
 - Fora do Brasil, procure os serviços de emergência e os canais de ajuda do seu país.
 
 ### Se você pensa em se machucar

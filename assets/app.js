@@ -708,9 +708,12 @@
       st.reasons.forEach(function (id) { var r = S.reasons.filter(function (x) { return x.id === id; })[0]; if (r) kinds[r.kind].push(r.label.toLowerCase()); });
       return { pros: side(prosList(), st.pros), cons: side(consList(), st.cons), topPros: top(prosList(), st.pros), topCons: top(consList(), st.cons), kinds: kinds };
     }
+    /* Violência, ameaça, coerção ou controle no nível vermelho: a leitura da balança não aparece, nem o convite ao Teste de Casal. */
+    function needsHelp() { return S.redlines.some(function (r) { return r.help && (st.red[r.id] || 0) >= r.red; }); }
     function reading(c) {
       var R = S.readings, fillR = function (t) { return fmt(t, { cons: c.topCons.join(T.and_) || T.st_cons_fallback, reasons: c.kinds.prisao.join(", ") || c.kinds.amor.join(", ") || T.none_f }); };
       var prison = c.kinds.prisao.length > c.kinds.amor.length, out = [];
+      if (needsHelp()) return [R.red_help];
       if (!st.reasons.length) out.push(R.none);
       if (Math.abs(c.pros - c.cons) < 8) out.push(fillR(R.even));
       else if (c.pros > c.cons) out.push(fillR(prison ? R.pros_prisao : (c.topCons.length ? R.pros_amor : R.pros_amor_clean)));
@@ -731,7 +734,7 @@
       } else h += '<div class="note">' + esc(T.st_no_red) + ' ' + esc(S.red_text) + '</div>';
       h += '<div id="balance"></div></div>';
       h += '<div class="step"><h3>' + esc(T.st_adjust) + '</h3><p class="muted">' + esc(T.st_adjust_text) + '</p><div class="grid g2"><div><h4>' + esc(T.st_for) + '</h4>' + tableFor(prosList(), st.pros) + '</div><div><h4>' + esc(T.st_against) + '</h4>' + tableFor(consList(), st.cons) + '</div></div></div>';
-      h += '<div class="step"><div id="reading"></div><p class="muted">' + esc(S.readings.footer) + '</p><div class="actions">' + shareBtn(T.st_share_btn) + '<a class="btn ghost" href="' + P.couple + '">' + esc(T.st_to_couple) + '</a><button class="btn ghost" type="button" data-again>' + esc(T.redo) + '</button></div><p class="muted">' + esc(T.st_img_note) + '</p></div>';
+      h += '<div class="step"><div id="reading"></div>' + (help ? "" : '<p class="muted">' + esc(S.readings.footer) + '</p>') + '<div class="actions">' + shareBtn(T.st_share_btn) + (help ? "" : '<a class="btn ghost" href="' + P.couple + '">' + esc(T.st_to_couple) + '</a>') + '<button class="btn ghost" type="button" data-again>' + esc(T.redo) + '</button></div><p class="muted">' + esc(T.st_img_note) + '</p></div>';
       return h;
     }
     function tableFor(list, bag) {
@@ -757,7 +760,7 @@
       root.querySelector("[data-share]").addEventListener("click", function () {
         var c = calc();
         shareDialog({ file: "stay-or-go", kicker: S.kicker, title: fmt(T.st_share_title, { nome: st.nome }), bars: [{ label: T.st_for, pct: c.pros }, { label: T.st_against, pct: c.cons }],
-          lines: [reading(c)[0], c.topPros.length ? T.st_weighs_for + " " + c.topPros.join("; ") + "." : T.st_few_for, c.topCons.length ? T.st_weighs_against + " " + c.topCons.join("; ") + "." : T.st_few_against] });
+          lines: (needsHelp() ? [] : [reading(c)[0]]).concat([c.topPros.length ? T.st_weighs_for + " " + c.topPros.join("; ") + "." : T.st_few_for, c.topCons.length ? T.st_weighs_against + " " + c.topCons.join("; ") + "." : T.st_few_against]) });
       });
     }
     render();
