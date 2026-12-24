@@ -387,7 +387,7 @@ Um tipo é uma região do espaço de retratos: um padrão reconhecível de propr
 - Teoria Triangular do Amor, Sternberg (1986): O esqueleto de três lados que a Love Theory expande para dezoito.
 - Cores do Amor, John Alan Lee (1973); escala de Hendrick e Hendrick: Os seis estilos como tipos.
 - Escalas de Gostar e Amar, Zick Rubin (1970): A primeira escala de amor psicométrica; separa gostar de amar.
-- Passionate Love Scale, Hatfield e Sprecher (1986): Mede a família Paixão.
+- Escala de Amor Apaixonado (Passionate Love Scale), Hatfield e Sprecher (1986): Mede a família Paixão.
 - Amor apaixonado e amor companheiro, Hatfield: Dois polos do tempo.
 - Teoria do Apego, Bowlby, Ainsworth; Hazan e Shaver (1987); ECR: O modulador principal.
 - Modelo de Investimento, Rusbult (1980): Satisfação, alternativas e investimento geram compromisso. Funda Investimento e Compromisso.
@@ -406,8 +406,8 @@ Um tipo é uma região do espaço de retratos: um padrão reconhecível de propr
 - Relações parassociais, Horton e Wohl (1956); McCutcheon: Base do amor de fã.
 - Tipos de amizade, Aristóteles, Ética a Nicômaco: Utilidade, prazer, virtude.
 - Escala de Kinsey, Kinsey (1948): A régua de orientação da Autodescoberta.
-- Klein Sexual Orientation Grid, Fritz Klein (1978; artigo de 1985): Orientação em várias dimensões e no tempo.
-- Experiences in Close Relationships, Brennan, Clark e Shaver (1998): Ansiedade e evitação como duas réguas de apego.
+- Grade de Orientação Sexual de Klein (Klein Sexual Orientation Grid), Fritz Klein (1978; artigo de 1985): Orientação em várias dimensões e no tempo.
+- Experiências em Relações Próximas (Experiences in Close Relationships), Brennan, Clark e Shaver (1998): Ansiedade e evitação como duas réguas de apego.
 - Modelo de autoexpansão, Aron et al. (2000): Novidade compartilhada sustenta a Paixão.
 - Adaptação hedônica, Brickman e Campbell (1971): Uma explicação para a Paixão tender a cair: a gente se acostuma com o que se repete.
 - Sexo no cativeiro, Esther Perel (2006): Desejo precisa de distância e mistério.
