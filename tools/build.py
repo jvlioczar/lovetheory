@@ -23,7 +23,7 @@ NAV_JS = ('<script>(function(){function c(t){document.querySelectorAll(".menu de
 # Se o tema ganhar ou perder afirmações, o build para: os índices precisam ser revistos.
 MYTHS_SHORT = {
     "consentimento": (16, [0, 1, 5, 6, 12]), "importunacao": (12, [0, 2, 9]), "pressao": (12, [0, 1, 4, 7]), "prazer": (18, [0, 3, 11, 16]),
-    "corpo": (12, [1, 3, 6]), "corpos": (13, [0, 4, 10]), "prevencao": (16, [0, 3, 4, 13]), "julgamento": (17, [0, 3, 13, 15]),
+    "corpo": (12, [1, 3, 6]), "corpos": (13, [0, 4, 10]), "prevencao": (16, [0, 3, 4, 13]), "julgamento": (18, [0, 3, 14, 16]),
     "acordos": (13, [0, 2, 9]), "conversa": (14, [0, 4, 12]), "digital": (9, [0, 1, 5]), "outros": (13, [0, 4, 7]),
 }
 ANSWER_SECS = 10   # tempo por resposta em todos os testes (definido pelo Julio em 2026-11-27)
