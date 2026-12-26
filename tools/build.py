@@ -304,7 +304,8 @@ class Site:
     def table(self, headers, rows):
         th = "".join(f"<th>{e(h)}</th>" for h in headers)
         body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-        return f'<div class="tbl"><table><tr>{th}</tr>{body}</table></div>'
+        name = e(", ".join(headers))   # caixa que rola: recebe foco, para rolar pelo teclado
+        return f'<div class="tbl" tabindex="0" role="region" aria-label="{name}"><table><tr>{th}</tr>{body}</table></div>'
 
     def out(self, path, content):
         write(self.prefix + path, content)

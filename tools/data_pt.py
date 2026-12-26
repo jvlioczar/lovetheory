@@ -81,7 +81,7 @@ PROPS = [
          subs=["Frequência de pensamento", "Euforia na presença, abstinência na ausência", "Idealização (vejo mais do que há)",
                "Urgência (preciso ver logo)", "Curiosidade, fascínio (quero saber tudo)", "Obsessão (limerência)"],
          note="A paixão é a propriedade que o tempo mais tende a derrubar: a intensidade obsessiva do começo costuma ceder. Isso não é o amor acabando; é a paixão cedendo lugar ao resto. Veja a página sobre o tempo.",
-         roots=["Atração mais novidade", "Limerência (um vazio meu preenchido pela pessoa)", "Intermitência (a pessoa some e volta, e isso vicia)",
+         roots=["Atração mais novidade", "Limerência (um vazio meu preenchido pela pessoa)", "Intermitência (a pessoa some e volta, e isso pode viciar)",
                 "Proibição", "Carência (fome de vínculo apontada para alguém)"],
          expr=("Declara, insiste, aparece sem avisar", "Pensa o tempo todo e não diz; acompanha de longe"),
          selflove="Tenho entusiasmo por mim, pelos meus projetos?",
@@ -394,7 +394,7 @@ TYPES = [
     dict(slug="mania", name="Mania", origin="grego", profile=dict(paixao=9, posse=9, dependencia=8, liberdade=3),
          text="Paixão, Posse e Dependência altas. O amor que consome."),
     dict(slug="consumado", name="Amor consumado", origin="Sternberg", profile=dict(intimidade=8, paixao=8, compromisso=8),
-         text="Intimidade, Paixão e Compromisso altos ao mesmo tempo. Raro e instável; o tempo costuma mexer num dos três."),
+         text="Intimidade, Paixão e Compromisso altos ao mesmo tempo. Pode ser difícil de manter: o tempo pode mexer num dos três."),
     dict(slug="companheiro", name="Amor companheiro", origin="Sternberg, Hatfield", profile=dict(intimidade=8, afeto=8, compromisso=8, confianca=8, paixao=3),
          text="Intimidade, Afeto, Confiança e Compromisso altos com Paixão baixa. O amor de quem ficou."),
     dict(slug="romantico", name="Amor romântico", origin="Sternberg", profile=dict(intimidade=8, paixao=8, compromisso=3),
@@ -425,15 +425,15 @@ PORTRAIT_FLAGS = [
          text="Paixão alta com Abertura baixa: a pessoa ocupa sua cabeça, mas o canal entre vocês está fechado. Boa parte do que você sente pode ser idealização."),
     dict(id="compromisso-compatibilidade", when=[("compromisso", ">=", 7), ("compatibilidade", "<=", 4)],
          text="Compromisso alto com Compatibilidade baixa: você decidiu ficar numa vida que não encaixa. Hábito, dever ou medo de ficar só costumam estar por trás."),
-    dict(id="dependencia-liberdade", when=[("dependencia", ">=", 7), ("liberdade", "<=", 4)],
+    dict(id="dependencia-liberdade", help=True, when=[("dependencia", ">=", 7), ("liberdade", "<=", 4)],
          text="Dependência alta com Liberdade baixa: você precisa de quem te prende. É a combinação mais difícil de sair, e a que mais merece conversa com alguém de fora."),
-    dict(id="liberdade", when=[("liberdade", "<=", 3)],
+    dict(id="liberdade", help=True, when=[("liberdade", "<=", 3)],
          text="Liberdade baixa: você se sente preso. O item de raiz diz se quem prende é a pessoa ou você mesmo."),
     dict(id="admiracao-afeto", when=[("admiracao", ">=", 8), ("afeto", "<=", 3)],
          text="Admiração sem calor: você olha para cima, mas não há ternura. É amor de fã ou de aprendiz, legítimo, e diferente do que costuma se chamar de amor."),
     dict(id="afeto-admiracao", when=[("afeto", ">=", 8), ("admiracao", "<=", 3)],
          text="Afeto sem admiração: você ama sem admirar nada. É muito mais comum do que se diz, e é amor."),
-    dict(id="protecao-liberdade", when=[("protecao", ">=", 8), ("liberdade", "<=", 4)],
+    dict(id="protecao-liberdade", help=True, when=[("protecao", ">=", 8), ("liberdade", "<=", 4)],
          text="Proteção alta com Liberdade baixa: a proteção pode ter virado controle. A pessoa protegida ainda é consultada?"),
     dict(id="sombras", when=[("sombras", ">=", 6)],
          text="Sombras altas: mágoa, medo, rivalidade ou desprezo pesam neste vínculo. Elas não anulam o resto, mas explicam muito dele."),
@@ -443,7 +443,7 @@ PORTRAIT_FLAGS = [
 
 # Nota de modulador a partir das raízes marcadas
 ROOT_NOTES = {
-    "medo de perder": "Você marcou medo de perder como raiz da Posse. Na Love Theory, quem tem apego ansioso pode marcar Posse mais alto do que o vínculo justifica. Se você se reconhece, leia o seu valor um pouco abaixo.",
+    "medo de perder": "Você marcou medo de perder como raiz da Posse. Na Love Theory, quem tem apego ansioso pode marcar Posse mais alto do que o vínculo justifica. Se você se reconhece nisso, leve em conta ao ler o valor. É uma hipótese da teoria, não uma correção medida.",
     "propriedade": "Você marcou propriedade como raiz da Posse: o que dispara é a autonomia da pessoa, não um rival. É a raiz que mais pede conversa sobre regras e sobre o que foi combinado de fato. Combinado se faz a dois e qualquer um pode desfazer. Exigir permissão ou obediência é controle.",
     "comparação": "Você marcou comparação como raiz da Posse. Essa raiz fala de valor próprio, não da pessoa: o Autoamor pode mostrar de onde vem.",
     "escassez": "Você marcou escassez como raiz da Posse: medo de dividir tempo e atenção. Costuma resolver com prioridade combinada, não com exclusividade.",
@@ -455,7 +455,7 @@ ROOT_NOTES = {
     "carência": "Você marcou carência como raiz da Dependência. Carência alta responde sim a quase tudo: leia os valores altos deste retrato com um desconto.",
     "limerência": "Você marcou um vazio seu como raiz da Paixão. É a limerência: a pessoa preenche algo que talvez precise ser preenchido de outro jeito.",
     "intermitência": "A pessoa some e volta, e isso te prende. Intermitência reacende a Paixão por ansiedade, não por desejo. É a versão tóxica da novidade.",
-    "culpa": "Você mesmo se prende, por culpa ou dever. A Posse que te aperta pode não vir da pessoa.",
+    "culpa": "Você marcou culpa ou dever como o que prende. Pode vir de você, ou pode ter sido ensinado por quem usa a culpa para segurar. Se a pessoa ameaça, vigia ou proíbe, não é você.",
     "controle": "Você se sente preso porque a pessoa controla. Controle de com quem você fala, do seu dinheiro, do seu celular ou da sua roupa é linha vermelha, não um traço para comparar. Se você tem medo da pessoa, não faça o Teste de Casal com ela: o Ficar ou ir? e o aviso completo mostram onde procurar ajuda.",
 }
 
@@ -551,9 +551,9 @@ THEORIES = [
     ("Relações parassociais", "Horton e Wohl (1956); McCutcheon", "Base do amor de fã."),
     ("Tipos de amizade", "Aristóteles, Ética a Nicômaco", "Utilidade, prazer, virtude."),
     ("Escala de Kinsey", "Kinsey (1948)", "A régua de orientação da Autodescoberta."),
-    ("Grade de Orientação Sexual de Klein (Klein Sexual Orientation Grid)", "Fritz Klein (1978; artigo de 1985)", "Orientação em várias dimensões e no tempo."),
-    ("Experiências em Relações Próximas (Experiences in Close Relationships)", "Brennan, Clark e Shaver (1998)", "Ansiedade e evitação como duas réguas de apego."),
-    ("Modelo de autoexpansão", "Aron et al. (2000)", "Novidade compartilhada sustenta a Paixão."),
+    ("Klein Sexual Orientation Grid (grade de orientação sexual de Klein)", "Fritz Klein (1978; artigo de 1985)", "Orientação em várias dimensões e no tempo."),
+    ("Experiences in Close Relationships (ECR), Experiências em Relações Próximas", "Brennan, Clark e Shaver (1998)", "Ansiedade e evitação como duas réguas de apego."),
+    ("Modelo de autoexpansão", "Aron et al. (2000)", "Atividades novas e estimulantes a dois melhoraram a qualidade relatada da relação."),
     ("Adaptação hedônica", "Brickman e Campbell (1971)", "Uma explicação para a Paixão tender a cair: a gente se acostuma com o que se repete."),
     ("Sexo no cativeiro", "Esther Perel (2006)", "Desejo precisa de distância e mistério."),
     ("Aprovação da rede social", "Sprecher e Felmlee; Sinclair et al. (2014)", "O que dizem de nós prevê duração; o efeito Romeu e Julieta não se replicou."),
@@ -613,8 +613,8 @@ SLIDERS = [
          why0="O presumido depende do seu gênero: a sociedade espera o polo masculino de homens e o feminino de mulheres. A régua marca os dois; você sabe qual é o seu.",
          not_="Não mede aparência (roupa, voz, gesto): é papel, não expressão.",
          links="Infla ou rebaixa Suporte, Proteção e Abertura sentimental conforme você segue ou recusa o roteiro."),
-    dict(slug="libido", group="sexualidade", name="Libido", poles=("hipersexual", "assexual"),
-         pos=["hipersexual", "alta", "média", "baixa", "assexual"], presumed=2,
+    dict(slug="libido", group="sexualidade", name="Libido", poles=("muito alta", "muito baixa"),
+         pos=["muito alta", "alta", "média", "baixa", "muito baixa"], presumed=2,
          measures="Quanto desejo sexual você sente, em geral.",
          pos_text=["Desejo muito frequente e intenso; ocupa espaço na vida.", "Desejo frequente.", "Desejo moderado.", "Desejo pouco frequente.", "Pouco ou nenhum desejo sexual."],
          why0="Presumido ao centro: a sociedade espera um desejo 'moderado' e estigmatiza os dois extremos.",
@@ -791,10 +791,10 @@ TIME_PAGE = dict(
         ("Novidade compartilhada.", "Fazer coisas novas juntos. Num experimento de 1993, 53 casais foram acompanhados por 10 semanas: os que fizeram atividades estimulantes terminaram mais satisfeitos do que os que fizeram atividades só agradáveis. Em estudos de laboratório de 2000, uma tarefa nova e estimulante melhorou a visão que os casais tinham da relação. Ser agradável não basta: a atividade precisa estimular."),
         ("Criatividade e brincadeira.", "Humor, jogo, surpresa. Inventar rituais em vez de só repetir os que existem."),
         ("Diversificar.", "Lugares, assuntos, pessoas, papéis. Aprender algo juntos, viajar, mudar o cenário, trocar quem decide."),
-        ("Autonomia que alimenta o desejo.", "O desejo precisa de distância, mistério e de ver o outro no próprio mundo, brilhando longe de você (Perel). Fusão total mata a Paixão; vidas separadas que se encontram a mantêm."),
+        ("Autonomia que alimenta o desejo.", "O desejo precisa de distância, mistério e de ver o outro no próprio mundo, brilhando longe de você (Perel). Fusão total pode desgastar a Paixão; vidas separadas que se encontram podem mantê-la."),
         ("Rituais de reconexão.", "Pequenos pedidos de atenção atendidos, rituais diários, conversa que não é logística (Gottman)."),
         ("Novidade íntima.", "Curiosidade sexual, repertório, falar sobre desejo."),
-        ("O que não funciona:", "a intermitência. Sumir e voltar reacende a Paixão por ansiedade, não por desejo; vicia e corrói Confiança. É a versão tóxica da novidade."),
+        ("O que não funciona:", "a intermitência. Sumir e voltar reacende a Paixão por ansiedade, não por desejo; pode viciar e corroer a Confiança. É a versão tóxica da novidade."),
     ],
 )
 
@@ -816,7 +816,7 @@ SEXUALITY_PAGE = dict(
 
 TYPES_INTRO = ("Um tipo é uma região do espaço de retratos: um padrão reconhecível de propriedades altas e baixas. "
                "O site mostra cada tipo com seu perfil-padrão para você comparar com o retrato que gerou. "
-               "Nenhum tipo é meta; o 'amor consumado' de Sternberg, com tudo alto, é raro e instável.")
+               "Nenhum tipo é meta; o 'amor consumado' de Sternberg, com tudo alto, pode ser difícil de manter.")
 
 TYPES_BY_RELATION = [
     ("Romântico", "O que o senso comum chama de amor. Qualquer combinação de propriedades pode estar aqui."),
@@ -867,20 +867,26 @@ STAY = dict(
           "ajusta quanto cada coisa pesa para você, e as razões pelas quais fica, separadas entre razões de amor e razões de prisão."),
     relations=[("parceiro", "Romance"), ("amigo", "Amizade"), ("familia", "Família"), ("outro", "Outro")],
     levels=["Nunca", "Uma vez", "Às vezes", "Com frequência"],
-    # red: nível a partir do qual é linha vermelha (1 = já na primeira vez); grave: nível que pede reparação séria
+    # red: nível a partir do qual é linha vermelha (1 = já na primeira vez); grave: nível que pede reparação séria;
+    # help: mostra os canais de ajuda em qualquer nível; safety: no nível vermelho, some a balança e nada é salvo
     redlines=[
-        dict(id="violencia", label="Violência física", q="Bateu, empurrou, segurou à força, quebrou coisas para intimidar.", red=1, help=True),
-        dict(id="ameaca", label="Ameaças e intimidação", q="Ameaçou machucar você, se machucar se você sair, ou expor você.", red=1, help=True),
-        dict(id="coercao", label="Coerção sexual", q="Pressionou, insistiu depois do não, tratou sexo como obrigação.", red=1, help=True),
+        dict(id="violencia", label="Violência física", q="Bateu, empurrou, segurou à força, quebrou coisas para intimidar.", red=1, help=True, safety=True),
+        dict(id="ameaca", label="Ameaças e intimidação", q="Ameaçou machucar você, se machucar se você sair, ou expor você.", red=1, help=True, safety=True),
+        dict(id="coercao", label="Coerção sexual", q="Pressionou, insistiu depois do não, tratou sexo como obrigação.", red=1, help=True, safety=True),
         dict(id="traicao", label="Traição", q="Quebrou o acordo de exclusividade ou de confiança que vocês tinham. O que conta como traição é o acordo de vocês, não o dos outros.", red=2, grave=1),
         dict(id="mentira", label="Mentiras compulsivas", q="Mente sobre coisas pequenas e grandes, mesmo sem precisar, e sustenta a mentira quando confrontada.", red=2),
-        dict(id="manipulacao", label="Manipulação", q="Faz você duvidar da própria memória, usa chantagem emocional, usa a culpa como arma.", red=2),
-        dict(id="controle", label="Controle", q="Controla dinheiro, celular, roupa, com quem você fala; afasta você de amigos e família.", red=2, help=True),
-        dict(id="humilhacao", label="Humilhação", q="Xinga, diminui, ridiculariza, inclusive na frente de outras pessoas.", red=2),
+        dict(id="manipulacao", label="Manipulação", q="Faz você duvidar da própria memória, usa chantagem emocional, usa a culpa como arma.", red=2, help=True),
+        dict(id="controle", label="Controle", q="Controla dinheiro, celular, roupa, com quem você fala; afasta você de amigos e família.", red=1, help=True, safety=True),
+        dict(id="humilhacao", label="Humilhação", q="Xinga, diminui, ridiculariza, inclusive na frente de outras pessoas.", red=2, help=True),
     ],
     red_text=("Linhas vermelhas não entram na balança. Traição, violência, mentira compulsiva, manipulação, controle e coerção não são "
               "contras a serem pesados contra prós: são razões por si. Um lado bom não compensa um lado que machuca."),
-    help_text=("Se há violência, ameaça, coerção ou controle, isso não é um teste: é segurança. No Brasil, em perigo imediato, ligue para a Polícia no 190. A Central de Atendimento à Mulher atende pelo 180, 24 horas, também no WhatsApp (61) 9610-0180. O Disque 100 recebe denúncias de violações contra qualquer pessoa, e o CVV ouve qualquer pessoa pelo 188, 24 horas. Fale com alguém de confiança hoje. Se a pessoa tem acesso a este aparelho, use outro."),
+    help_text=("Se há violência, ameaça, coerção, controle, humilhação ou manipulação, isso não é um teste: é segurança. No Brasil, em perigo imediato, ligue para a Polícia no 190. A Central de Atendimento à Mulher atende pelo 180, 24 horas, também no WhatsApp (61) 9610-0180. O Disque 100 recebe denúncias de violações contra qualquer pessoa, e o CVV ouve qualquer pessoa pelo 188, 24 horas. Fale com alguém de confiança hoje. Se a pessoa tem acesso a este aparelho, use outro: buscas e ligações podem deixar registro."),
+    early_text=["Em perigo imediato, a Polícia atende pelo 190 no Brasil. Em Portugal, a emergência é o 112.",
+                "No Brasil, a Central de Atendimento à Mulher atende pelo 180, 24 horas, também no WhatsApp (61) 9610-0180. O Disque 100 recebe denúncias de violações contra qualquer pessoa, e o CVV ouve qualquer pessoa pelo 188, 24 horas. Em Portugal, a linha de apoio a vítimas de violência doméstica é o 800 202 148.",
+                "Se a pessoa tem acesso a este aparelho, buscas e ligações podem deixar registro; outro aparelho é mais reservado.",
+                "Você pode ir direto ao resultado agora ou, se preferir, continuar o teste. Com esta resposta marcada, nada é salvo."],
+    once_text="Uma vez já merece atenção: observe se se repete e converse com alguém de confiança.",
     grave_text="Aconteceu uma vez. Não é automaticamente o fim, mas não é um contra comum: é uma quebra que só se resolve com reparação real, nomeada e aceita pelos dois.",
     pros=[
         dict(id="eu", q="Com essa pessoa, eu sou eu mesmo.", prop="liberdade"),
@@ -931,12 +937,21 @@ STAY = dict(
     readings=dict(
         red="Antes de qualquer balança, há linhas vermelhas. O resto do resultado está abaixo, mas é isto que precisa ser olhado primeiro.",
         pros_amor="Os prós pesam mais, e as razões para ficar são de amor. O que pesa contra tem nome: {cons}. É sobre isso que vale conversar, e o Teste de Casal foi feito para essa conversa.",
+        pros_amor_help="Os prós pesam mais, e as razões para ficar são de amor. O que pesa contra tem nome: {cons}. Antes de conversar sobre isso a dois, fale com alguém de confiança sobre a linha vermelha que você marcou.",
+        pros_amor_clean_help="Os prós pesam mais, as razões para ficar são de amor, e nada pesa muito contra. Mesmo assim, os prós não compensam a linha vermelha que você marcou: converse sobre ela com alguém de confiança.",
+        red_safety="Você marcou pelo menos uma linha vermelha que pede segurança. Por isso este resultado não tem balança, porcentagens nem pesos.",
         pros_amor_clean="Os prós pesam mais, as razões para ficar são de amor, e nada pesa muito contra. Guarde este retrato e refaça daqui a um mês: se ele se repetir, é um padrão bom.",
         pros_prisao="Os prós pesam mais na balança, mas as razões que você marcou para ficar são de prisão: {reasons}. Vale perguntar se você fica pelo que a relação é ou pelo que custaria sair.",
         red_help="Você marcou violência, ameaça, coerção ou controle. A balança não responde a isso, e um teste a dois também não. Consertar isso não cabe a você. Procure ajuda primeiro, num aparelho a que a pessoa não tem acesso.",
         cons_amor="Os contras pesam mais, mas as razões para ficar são de amor. Isso é o retrato de uma relação em crise, não de uma relação acabada: o que mais pesa contra é {cons}, e tem conserto quando os dois querem.",
         cons_prisao="Os contras pesam mais e as razões para ficar são de prisão: {reasons}. Esse é o quadro mais difícil de sair e o que mais merece uma conversa com alguém de fora.",
-        even="A balança está equilibrada. Nesses casos, o que decide costuma ser o que você marcou como razão para ficar: {reasons}.",
+        even="A balança está equilibrada. Nesses casos, o que decide costuma ser o que você marcou como razão para ficar: {all}.",
+        even_none="A balança está equilibrada: sozinha, ela não aponta para nenhum dos lados.",
+        pros_neutral="Os prós pesam mais. O que pesa contra tem nome: {cons}. É sobre isso que vale conversar, e o Teste de Casal foi feito para essa conversa.",
+        pros_neutral_help="Os prós pesam mais. O que pesa contra tem nome: {cons}. Antes de conversar sobre isso a dois, fale com alguém de confiança sobre a linha vermelha que você marcou.",
+        pros_neutral_clean="Os prós pesam mais, e nada pesa muito contra. Guarde este retrato e refaça daqui a um mês: se ele se repetir, é um padrão bom.",
+        pros_neutral_clean_help="Os prós pesam mais, e nada pesa muito contra. Mesmo assim, os prós não compensam a linha vermelha que você marcou: converse sobre ela com alguém de confiança.",
+        cons_neutral="Os contras pesam mais. O que mais pesa contra é {cons}. Vale olhar para isso com calma, de preferência com alguém de confiança.",
         none="Você não marcou nenhuma razão para ficar. Isso também é um dado.",
         responsibility="Você marcou filhos como razão. É uma razão legítima e não é razão de amor nem de prisão: é responsabilidade, e merece conversa própria.",
         footer="Isso não é um veredito; é o retrato de hoje. Refaça daqui a um mês. Se o retrato se repetir, ele passa a ser um padrão.",
@@ -1057,6 +1072,20 @@ UI = dict(
     st_red_title="Linhas vermelhas", st_red_text="Estas não entram na balança. Responda com honestidade: ninguém vê além de você.",
     st_pros="O que pesa a favor", st_cons="O que pesa contra", st_hint="De 0 (nada) a 10 (totalmente), sobre {nome} hoje.",
     st_why="Por que você fica?", st_why_text="Marque todas as que valem. Não há resposta certa.", st_see="Ver a balança", st_balance="A balança",
+    lk_title="Este link está incompleto",
+    lk_text="Uma parte do endereço se perdeu no caminho. Peça à pessoa que mande o link de novo, copiado inteiro.",
+    lk_new="Começar um teste novo",
+    th_diff="Diferença",
+    sd_mine="Esta é a minha posição",
+    sd_loose="Não confirmadas",
+    sd_loose_text="Estas réguas foram gravadas na posição de partida, talvez sem você ter mexido nelas. Elas não contam nas leituras nem vão para o Teste de Casal. Para confirmar, abra Mais réguas, mova a régua ou marque a caixa Esta é a minha posição, e salve.",
+    st_skip="Ir direto ao resultado", st_see_safe="Ver o resultado", st_safety="A sua segurança vem primeiro",
+    st_will_save="No fim, este aparelho guarda o nome, a data e as porcentagens deste teste. Quem usa o aparelho pode encontrar; dá para apagar com um botão. Se você marcar violência, ameaça, coerção ou controle, nada é salvo.",
+    st_saved="Este teste fica guardado neste aparelho: o nome, a data e as porcentagens. Quem usa o aparelho pode encontrar.",
+    st_saved_old="Há um teste anterior guardado neste aparelho, de {d}, com o nome e as porcentagens. Quem usa o aparelho pode encontrar.",
+    st_not_saved="Este resultado não foi salvo neste aparelho.", st_not_kept="Este teste não está salvo neste aparelho.",
+    st_erase="Apagar o teste salvo neste aparelho", st_erased="Apagado. A visita a esta página ainda pode aparecer no histórico do navegador.", st_erase_fail="Não foi possível apagar por aqui. Limpe os dados deste site nas configurações do navegador.",
+    flag_help="Se você tem medo da pessoa, ou se ela vigia, ameaça ou proíbe, isso não é assunto de escala: {link}.", flag_help_link="veja os canais de ajuda",
     st_no_red="Nenhuma linha vermelha marcada.", st_adjust="Ajuste os pesos",
     st_adjust_text="A nota é o que você sente; o peso é quanto isso importa para você. Mude os pesos e a balança recalcula.",
     st_for="A favor", st_against="Contra", st_share_btn="Baixar imagem da balança", st_to_couple="Levar para o Teste de Casal",
@@ -1084,7 +1113,7 @@ PAGES = dict(
                 pages=[("model", "O modelo", "Propriedade, valor, retrato, variabilidade, e de onde vem a imagem que fazemos de alguém."),
                        ("mechanisms", "Mecanismos", "De onde cada propriedade vem e como aparece: raiz, traço de expressão, comportamento. O ciúme como caso-modelo."),
                        ("modulators", "Moduladores", "Quem sente: apego, personalidade, trauma, momento, carência, papel de gênero."),
-                       ("time", "O que o tempo faz", "Por que a paixão cai, o que sobe, e o que sustenta a vontade de estar junto."),
+                       ("time", "O que o tempo faz", "Por que a paixão cai, o que pode crescer, e o que sustenta a vontade de estar junto."),
                        ("flags", "Red flags e green flags", "A heurística do amor: os atalhos que usamos, ligados às propriedades que preveem, e quando erram."),
                        ("types", "Tipos de amor", "Gregos, Sternberg, Lee; por relação, por estrutura, por fase."),
                        ("sexuality", "Sexualidade e atração", "Orientação sexual e romântica, tipos de atração, papel de gênero, libido, os três sistemas de Fisher."),
@@ -1115,7 +1144,7 @@ PAGES = dict(
               expr_title="O traço de expressão: agressividade e pacificidade",
               expr_lead="O traço não muda o valor; muda o que o outro vê. É o que mais confunde o Teste de Casal: o pacífico é lido como quem não tem ciúme e o agressivo como quem tem ciúme demais, quando os dois podem ter o mesmo 7.",
               expr_th=("Propriedade", "Expressão agressiva", "Expressão pacífica"),
-              expr_cards=[("Pacificidade não é ausência", "É o mesmo valor sem barulho. Nunca brigamos com Abertura 2 não é paz; é um canal fechado."),
+              expr_cards=[("Pacificidade não é ausência", "É o mesmo valor sem barulho. 'Nunca brigamos' com Abertura 2 não é paz; é um canal fechado."),
                           ("Os dois extremos têm sombra própria", "O agressivo tende a controle e violência; o pacífico, a agressividade passiva, ressentimento acumulado e explosões tardias. O ponto saudável tem nome: assertividade.")],
               roots_title="As raízes de cada propriedade"),
     modul=dict(kicker="Moduladores", title="Quem sente", lead="Cada valor passa pelo filtro de quem responde. O site explica os moduladores aqui, mede os principais na Autodescoberta e mede o de estado no termômetro antes de cada escala.",
@@ -1126,8 +1155,8 @@ PAGES = dict(
                lead="Ninguém mede dezoito propriedades antes de decidir se deixa alguém entrar. Usamos atalhos: sinais rápidos, aprendidos por experiência, cultura e biologia, que preveem se a pessoa ameaça ou tende a dar certo. A heurística é a camada rápida da teoria; a escala é a lenta. As duas erram de jeitos diferentes.",
                desc="A heurística do amor: cada flag ligada às propriedades que prevê, e quando é falsa. Marque as suas.",
                how_title="Como uma flag funciona", how_lead="Uma flag é um sinal observável (comportamento, frase, hábito) que o cérebro converte em previsão de valor para uma ou mais propriedades, antes de ter prova.",
-               th=("", "Sinal", "Propriedades que prevê", "Tipo", "Quando é falsa"), kinds_title="Três tipos de flag",
-               kinds=[("Caráter", "As mais confiáveis", "Preveem Confiança, Admiração e Sombras. O caráter é o que menos muda."), ("Dinâmica", "Dependem da dupla", "Preveem Posse, Dependência, Abertura, Liberdade e Reciprocidade. Alguém pode ser red flag para mim e green para outra pessoa."), ("Compatibilidade", "Boa para mim, agora", "Preveem Compatibilidade, Temporalidade e Compromisso. Não dizem se a pessoa é boa; dizem se é boa para mim neste momento.")],
+               th=("Cor", "Sinal", "Propriedades que prevê", "Tipo", "Quando é falsa"), kinds_title="Três tipos de flag",
+               kinds=[("Caráter", "As mais confiáveis", "Preveem Confiança, Admiração e Sombras. O caráter tende a mudar devagar na vida adulta."), ("Dinâmica", "Dependem da dupla", "Preveem Posse, Dependência, Abertura, Liberdade e Reciprocidade. Alguém pode ser red flag para mim e green para outra pessoa."), ("Compatibilidade", "Boa para mim, agora", "Preveem Compatibilidade, Temporalidade e Compromisso. Não dizem se a pessoa é boa; dizem se é boa para mim neste momento.")],
                err_title="Onde a heurística erra",
                errs=[("Falso vermelho", "O trauma pode pintar de vermelho o que é neutro. Quem foi traído pode ler atraso de resposta como infidelidade. A flag pode estar no leitor. Medo, ameaça e controle não são falso vermelho."), ("Falso verde", "Charme, beleza, status e intensidade são lidos como green flags e não preveem nada de Confiança ou Compromisso. O efeito halo é a heurística mais cara do amor."), ("Beige flags", "Sinais que não preveem nada mas o leitor trata como se previssem: gosto musical, time, signo."), ("Flag cultural", "O que é red numa cultura é green em outra: afeto em público, dividir a conta. Há culturas que também leem o ciúme como prova de amor, mas controle, isolamento e ameaça são red em qualquer lugar.")],
                mine_title="Minhas flags", mine_lead="As flags que você usa dizem o que você teme e o que você busca. Quem tem dez red flags sobre controle e nenhuma sobre frieza está contando a própria história."),
@@ -1138,7 +1167,7 @@ PAGES = dict(
     theories=dict(kicker="Teorias de referência", title="O que já foi dito", lead="Para o site conversar e não reinventar. Onde a evidência é fraca ou contestada, a tabela diz.",
                   desc="Sternberg, Lee, Rubin, Hatfield, Bowlby, Rusbult, Fisher, Tennov, Gottman, Fromm, hooks, Neff, Aron, Perel e outras.", th=("Teoria", "Autor", "O que oferece"),
                   differs_title="Onde a Love Theory se diferencia",
-                  differs=[("1", "Uma régua só", "Para amizade, romance, família e fã. A maioria das escalas de amor foi feita para o romance; há questionários de apego que também cobrem pais e amigos."), ("2", "A constelação", "Não encontramos outro teste que meça o conjunto das pessoas por perto para extrair o padrão de quem mede."), ("3", "As quatro camadas", "Sinto, acho que você sente, combinado, suposto. Comparar o que cada um acha que o outro pensa é estudado desde os anos 1960; o novo aqui é pôr combinado e suposto lado a lado."), ("4", "Heurística ligada à escala", "Cada flag aponta para as propriedades que prevê e diz quando é falsa."), ("5", "Sombras no perfil", "Não em teste separado."), ("6", "Retrato datado", "Nunca seu tipo de amor é X."), ("7", "Traço contra prática", "A Autodescoberta diz como a pessoa acha que funciona; a constelação mostra como funciona de fato.")]),
+                  differs=[("1", "Uma régua só", "Para amizade, romance, família e fã. A maioria das escalas de amor foi feita para o romance; há questionários de apego que também cobrem pais e amigos."), ("2", "A constelação", "Não encontramos outro teste que meça o conjunto das pessoas por perto para extrair o padrão de quem mede."), ("3", "As quatro camadas", "Sinto, acho que você sente, combinado, suposto. Comparar o que cada um acha que o outro pensa é estudado desde os anos 1960; o novo aqui é pôr combinado e suposto lado a lado."), ("4", "Heurística ligada à escala", "Cada flag aponta para as propriedades que prevê e diz quando é falsa."), ("5", "Sombras no perfil", "Não em teste separado."), ("6", "Retrato datado", "Nunca 'seu tipo de amor é X'."), ("7", "Traço contra prática", "A Autodescoberta diz como a pessoa acha que funciona; a constelação mostra como funciona de fato.")]),
     tools=dict(
         scale=("Escala do Amor", "O que você sente por alguém, hoje: dezoito propriedades, um retrato datado, o tipo de amor mais próximo. A mesma régua para amizade, romance, família e fã.", "O que eu sinto por alguém, hoje?", "A mesma régua para amizade, romance, família, fã e animal de companhia. O resultado é um retrato datado: nunca um veredito. Refaça depois; compare."),
         portraits=("Meus retratos", "Os retratos guardados no seu aparelho, a comparação no tempo e a constelação: o que se repete em quem você mantém perto.", "O que se repete em quem você mantém perto", "Os retratos ficam só no seu aparelho. Com três ou mais pessoas medidas, a constelação sobrepõe os retratos e mostra o padrão: o seu."),
@@ -1288,14 +1317,14 @@ LOVE_LANGS = [("palavras", "Palavras"), ("tempo", "Tempo de qualidade"), ("prese
 TASTES.append(("ambiente", "Ambiente", ["calor", "frio", "praia", "montanha", "campo", "cidade", "silêncio", "movimento", "luz", "penumbra"]))
 
 UI.update(
-    more_sliders="Mais réguas", more_text="Dezoito réguas a mais, para quem quer um mapa mais fino. Todas entram no mapa de si.",
+    more_sliders="Mais réguas", more_text="Dezoito réguas a mais, para quem quer um mapa mais fino. Só entram no mapa de si as que você mover ou confirmar.",
     langs_title="Linguagens de afeto", langs_text="Como você prefere dar e como prefere receber. Evidência fraca como teoria; útil como preferência, e o Teste de Casal mostra a lacuna.",
     langs_give="Como prefiro dar", langs_receive="Como prefiro receber",
     c_langs_title="Linguagens de afeto", c_langs_line="{x} dá por {give}; {y} prefere receber por {receive}.", c_langs_match="Encaixa em: {list}.", c_langs_none="Nenhum encaixe entre o que um dá e o que o outro prefere receber. É a lacuna mais barata de fechar: basta saber.",
     c_status_title="Vitrine e status", c_status_line="Para {x}, o que {y} representa: {v}. Para {y}, o que {x} representa: {w}.",
     c_status_gap="Um dos dois está na relação, em parte, pelo que o outro representa, e o outro talvez não saiba. Vale dizer.",
     c_status_both="Os dois pesam status, e sabem. Isso não é um problema; é um acordo.",
-    st_more="Quero pesar mais coisas", st_more_text="Mais itens, para quem quer pesar tudo. Só contam na balança se você abrir este bloco.",
+    st_more="Quero pesar mais coisas", st_more_text="Mais itens, para quem quer pesar tudo. Só contam na balança se você marcar a caixa abaixo.",
 )
 NAV = [("home", "Início"), ("theory", "Teoria"), ("scale", "Escala"), ("couple", "Casal"), ("selflove", "Autoamor"),
        ("selfdiscover", "Descoberta"), ("stay", "Ficar ou ir?"), ("portraits", "Retratos")]
@@ -1386,7 +1415,7 @@ GLOSSARY = [
     ("mecanismos", "Custo afundado", "Continuar porque já investiu demais para sair. Próximo do que Rusbult chama de investimento. Segura a pessoa no vínculo sem ser amor.", "mechanisms"),
     ("mecanismos", "Idealização", "Ver mais do que há. Paixão disfarçada de admiração; expectativa alta é a matéria-prima.", "prop:paixao"),
     ("mecanismos", "Limerência", "O estado de obsessão por alguém, com euforia, abstinência e idealização (Tennov). A sombra da Paixão; costuma-se dizer que dura em média de 18 meses a 3 anos, e pode durar mais.", "time"),
-    ("mecanismos", "Intermitência", "Sumir e voltar. Reacende a Paixão por ansiedade, não por desejo; vicia e corrói Confiança. A versão tóxica da novidade.", "time"),
+    ("mecanismos", "Intermitência", "Sumir e voltar. Reacende a Paixão por ansiedade, não por desejo; pode viciar e corroer a Confiança. A versão tóxica da novidade.", "time"),
     ("mecanismos", "Reforço intermitente", "O mecanismo por trás da intermitência: recompensa imprevisível prende mais do que recompensa constante.", "time"),
     ("mecanismos", "Adaptação hedônica", "A gente se acostuma com o que se repete. É uma das explicações para a Paixão tender a cair.", "time"),
     ("mecanismos", "Autoexpansão", "Fazer coisas novas e estimulantes juntos anda com mais satisfação na relação (Aron). Ser só agradável não basta.", "time"),
@@ -1395,7 +1424,7 @@ GLOSSARY = [
     ("mecanismos", "Pedidos de atenção (bids)", "Os pequenos gestos que pedem resposta ao longo do dia. Atendê-los é o que, para Gottman, mantém o vínculo.", "time"),
     ("mecanismos", "Efeito halo", "Ler charme, beleza, status e intensidade como sinal de caráter. O falso verde mais caro do amor.", "flags"),
     ("mecanismos", "Red flag, green flag, beige flag", "Sinal de ameaça, sinal de que tende a dar certo, e sinal que não prevê nada mas é tratado como se previsse.", "flags"),
-    ("mecanismos", "Falso vermelho", "O trauma pinta de vermelho o que é neutro. A flag está no leitor, não na pessoa.", "flags"),
+    ("mecanismos", "Falso vermelho", "O trauma pode pintar de vermelho o que é neutro. A flag pode estar no leitor. Medo, ameaça e controle não são falso vermelho.", "flags"),
     ("mecanismos", "Love bombing", "Intensidade enorme na primeira semana: presentes, declarações, presença. Paixão alta com Confiança sem base.", "flags"),
     ("mecanismos", "Gaslighting", "Fazer alguém duvidar da própria memória e percepção. Uma forma de manipulação; linha vermelha no Ficar ou ir?.", "stay"),
     ("mecanismos", "Chantagem emocional", "Usar culpa, medo ou ameaça para obter o que se quer. Manipulação.", "stay"),
@@ -1422,7 +1451,7 @@ GLOSSARY = [
     ("tipos", "Philautia", "O amor-próprio. A mesma régua apontada para dentro: o Autoamor.", "selflove"),
     ("tipos", "Xenia", "A hospitalidade: afeto ao estranho.", "types"),
     ("tipos", "Teoria triangular", "Intimidade, paixão e compromisso (Sternberg) geram oito tipos. A Love Theory é uma versão de maior resolução: dezoito propriedades.", "theories"),
-    ("tipos", "Amor consumado", "Intimidade, Paixão e Compromisso altos ao mesmo tempo. Raro e instável; o tempo mexe num dos três.", "types"),
+    ("tipos", "Amor consumado", "Intimidade, Paixão e Compromisso altos ao mesmo tempo. Pode ser difícil de manter: o tempo pode mexer num dos três.", "types"),
     ("tipos", "Amor companheiro", "Intimidade, Afeto, Confiança e Compromisso altos com Paixão baixa. O amor de quem ficou.", "types"),
     ("tipos", "Paixão cega", "Paixão alta sem intimidade nem compromisso. A limerência.", "types"),
     ("tipos", "Amor vazio", "Compromisso alto com o resto baixo. Fica-se por decisão, hábito ou dever.", "types"),
@@ -1598,7 +1627,7 @@ _A["reciprocidade"]["animal"] = dict(quick="O que sinto por {nome} volta: sinto-
 PATHS["privacy"] = "privacidade.html"
 DESCRIPTION = "Um mapa de como amamos: 18 propriedades do amor, testes para medir o que você sente, a dois e por si, e um glossário. Tudo fica no seu aparelho."
 PAGES["tools"]["stay"] = (PAGES["tools"]["stay"][0], "Devo ficar com essa pessoa? Linhas vermelhas fora da balança, prós e contras com pesos que você ajusta, e razões de amor ou de prisão.", None, None)
-PAGES["time"]["desc"] = "Por que a paixão cai com o tempo, o que sobe no lugar dela e o que sustenta a vontade de estar junto."
+PAGES["time"]["desc"] = "Por que a paixão cai com o tempo, o que pode crescer no lugar dela e o que sustenta a vontade de estar junto."
 PAGES["about_page"]["kicker"] = "The Love Theory"
 PAGES["about_page"]["privacy_short"] = "Nada do que você responde sai do seu aparelho: não há conta, não há servidor que receba respostas, não há cookies."
 PAGES["about_page"]["privacy_more"] = "Ler a política de privacidade completa"
@@ -1613,7 +1642,7 @@ PRIVACY = dict(
                                  "Essas respostas podem incluir dados sensíveis, como orientação sexual, vida sexual e detalhes de relacionamentos. Justamente por isso, o site foi construído para nunca recebê-los."], []),
         ("Os links dos testes a dois (Teste de Casal, Limites, Manter a Chama e as duas listas Antes de Partir)", ["Para comparar respostas a dois, o site coloca as respostas dentro do próprio link, depois do sinal #. Essa parte do endereço não é enviada ao servidor quando a página abre.",
                                                      "Quem tem o link tem as respostas. Mande só para a pessoa certa, e lembre que aplicativos de mensagem guardam os links enviados."], []),
-        ("Como apagar", ["Use o botão de apagar em Meus retratos, ou limpe os dados deste site nas configurações do navegador. Não existe cópia do nosso lado para apagar."], []),
+        ("Como apagar", ["Use o botão de apagar em Meus retratos e, no Ficar ou ir?, o botão que apaga o teste salvo, no começo e no resultado. Para o resto, limpe os dados deste site nas configurações do navegador. Não existe cópia do nosso lado para apagar."], []),
         ("O que a página carrega de terceiros", ["Hospedagem: o site é servido pelo GitHub Pages, que, como qualquer servidor, registra o endereço IP de quem acessa, para segurança e operação.",
                                                "Fontes: as fontes vêm do Google Fonts; ao abrir a página, o seu navegador pede as fontes ao Google, que recebe o seu endereço IP.",
                                                "Barra da BiblioVerse: a barra do topo é carregada de biblioverse.org, outro site da mesma iniciativa, e não coleta dados pessoais."],
@@ -1621,7 +1650,7 @@ PRIVACY = dict(
         ("Estatísticas", ["@analytics"], []),
         ("Cookies", ["O site não usa cookies."], []),
         ("Para quem é", ["O conteúdo trata de relacionamentos e sexualidade e foi pensado para adultos.",
-                         "O site não é diagnóstico, terapia nem aconselhamento profissional. Em situação de violência ou risco, procure os canais de ajuda indicados no Ficar ou ir? ou os serviços de emergência do seu país."], []),
+                         "O site não é diagnóstico, terapia nem aconselhamento profissional. Em situação de violência ou risco, procure os canais de ajuda indicados no aviso completo, na página Sobre, ou os serviços de emergência do seu país."], []),
         ("Quem somos e mudanças", ["The Love Theory é um projeto da BiblioVerse. Se esta política mudar, a data abaixo muda junto."], [("BiblioVerse", "https://biblioverse.org")]),
     ],
     analytics_on="O site usa a Cloudflare Web Analytics, que conta visitas sem cookies, sem identificar pessoas e sem rastrear você entre sites.",
@@ -2022,13 +2051,13 @@ MYTHS = dict(
           "O ponto de vista é declarado: liberdade sexual, sim, e com responsabilidade. Sem consentimento, sem conversa e sem cuidar de quem está com você, não é liberdade."),
     options=["Mito", "Verdade", "Não sei"],
     how=[("Mito ou verdade", "Você lê a afirmação e responde: verdade, mito ou não sei. Não sei é uma resposta honesta, e vale mais do que chutar."),
-         ("A explicação vem na hora", "Assim que você responde, aparece se acertou e por quê. Onde há pesquisa ou lei por trás, o texto diz qual."),
+         ("A explicação vem na hora", "Assim que você confirma a resposta, aparece se acertou e por quê. Onde há pesquisa ou lei por trás, o texto diz qual."),
          ("O resultado é um mapa", "No fim, os acertos por tema e a lista dos mitos em que você acreditava. Fica só no seu aparelho.")],
     notes=["Errar aqui não é vergonha: é o resultado esperado de quem nunca foi ensinado. O teste serve para aprender, não para dar nota à pessoa.",
            "As pessoas são diferentes: umas mais recatadas, outras mais abertas, e os dois jeitos são legítimos. Ninguém precisa ser pressionado a nada, e ninguém precisa controlar o que os outros fazem com o próprio corpo, desde que não prejudiquem ninguém.",
            "Há gradação entre o que é errado. Sexo sem consentimento é violência; tocar em quem não quer é importunação; insistir, pressionar e ignorar o prazer do outro é desrespeito. Nada disso é a mesma coisa, e tudo isso importa.",
            "As leis citadas mudam de país para país. Onde o texto fala do Brasil, é a lei brasileira; nos outros casos, vale conferir a do lugar onde você vive.",
-           "Se alguma afirmação tocar numa experiência difícil, pare quando quiser. Procurar ajuda é força: os canais estão na página Ficar ou ir?."],
+           "Se alguma afirmação tocar numa experiência difícil, pare quando quiser. Procurar ajuda é força: os canais estão no aviso completo, na página Sobre."],
     themes=[
         dict(id="consentimento", title="Consentimento", lead="O que é um sim, e tudo o que não é.", items=[
             ("Se a pessoa não disse não, é porque consentiu.", 0, "Silêncio não é sim. Congelar e ficar imóvel são reações comuns ao medo. Consentimento é um sim claro, dado livremente."),
@@ -2227,7 +2256,7 @@ MYTHS = dict(
         full_text="Todas as afirmações. Você escolhe os temas e pode fazer aos poucos, um tema de cada vez.",
         to_full="Continuar na versão completa", to_full_text="O que você já respondeu fica guardado: faltam só as outras afirmações.",
         versions="São duas versões: a curta, com as {s} afirmações mais importantes, leva cerca de {sm} minutos; a completa, com as {n}, cerca de {fm} minutos.", start="Começar", group_of="Tema {i} de {n}",
-        right="Certo.", wrong="Errado.", dunno="Agora você sabe.", is_true="É verdade.", is_myth="É mito.", see="Ver o resultado",
+        right="Certo.", wrong="Errado.", dunno="Agora você sabe.", is_true="É verdade.", is_myth="É mito.", confirm="Confirmar", confirmed="As respostas marcadas foram confirmadas, e as explicações estão logo acima. Para seguir, use o botão de novo.", see="Ver o resultado",
         saved="Você fez este teste em {date}: {c} de {n} certas.", view="Ver o resultado", again="Refazer o teste",
         result_title="{c} de {n} certas", answered="Você respondeu {a} de {n} afirmações.", bar_title="Acertos por tema",
         levels=["Você aprendeu no improviso, como quase todo mundo. Agora tem a lista do que rever, e ela vale mais do que a nota.",
@@ -2300,7 +2329,7 @@ PAGES["share_tool"] = dict(
 PRIVACY["sections"].insert(2, ("Os botões de compartilhar", [
     "Abaixo de cada teste há botões para mandar a página a outra pessoa por WhatsApp, Telegram, Facebook, X ou e-mail. São links comuns: nada é carregado dessas empresas ao abrir a página e nada é enviado até você clicar.",
     "Ao clicar, o aplicativo ou a rede que você escolheu recebe o endereço da página e um texto de apresentação, nunca as suas respostas. A partir daí vale a política de privacidade de cada serviço."], []))
-PRIVACY["updated"] = "Atualizada em 28 de novembro de 2026."
+PRIVACY["updated"] = "Atualizada em 26 de dezembro de 2026."
 
 # ---------------------------------------------------------------------------
 # Avisos (2026-12-05): o geral vai no Sobre (#notice), resumido na home e no llms; cada teste tem o seu, logo abaixo da ferramenta.
@@ -2319,7 +2348,7 @@ NOTICE = dict(
                                 "O site não conhece a sua história e não pode dizer o que você deve fazer com a sua vida ou com o seu relacionamento."], []),
         ("Quando procurar um profissional", [], [
             "Sofrimento emocional que não passa: psicólogo ou psiquiatra.",
-            "Conflitos que se repetem no casal: terapeuta de casal.",
+            "Conflitos que se repetem no casal: terapeuta de casal. Se há medo, controle ou violência, procure antes, sem o par, um serviço de atendimento a vítimas.",
             "Dificuldades sexuais, dor, ou dúvidas sobre desejo e prazer: médico ou sexólogo.",
             "Prevenção, contracepção, infecções e exames: profissional de saúde.",
             "Separação, guarda, pensão, medida protetiva: advogado ou Defensoria Pública."]),
@@ -2330,9 +2359,9 @@ NOTICE = dict(
             "Disque 100: violações de direitos humanos, incluindo violência contra crianças, adolescentes, idosos, pessoas com deficiência e pessoas LGBTQIA+.",
             "Delegacia da Mulher, ou qualquer delegacia, para registrar a ocorrência e pedir medida protetiva.",
             "Se você presencia ou sabe de violência contra outra pessoa, também pode denunciar por esses canais.",
-            "O 180 também atende por WhatsApp, (61) 9610-0180, e o Disque 100 por WhatsApp, (61) 99611-0100.", "Em Portugal: 800 202 148, linha de apoio a vítimas de violência doméstica, 24 horas, gratuita, ou SMS 3060; APAV, 116 006, dias úteis, das 8h às 23h; 112 em emergência.", "O uso do celular e do computador pode ser vigiado. Se a pessoa tem acesso ao seu aparelho, ligue ou use outro.", "Fora do Brasil, procure os serviços de emergência e os canais de ajuda do seu país."]),
+            "O 180 também atende por WhatsApp, (61) 9610-0180, e o Disque 100 por WhatsApp, (61) 99611-0100.", "Em Portugal: 800 202 148, linha de apoio a vítimas de violência doméstica, 24 horas, gratuita, ou SMS 3060; APAV, 116 006, dias úteis, das 8h às 23h; 112 em emergência.", "O uso do celular e do computador pode ser vigiado. Se a pessoa tem acesso ao seu aparelho, use outro.", "Fora do Brasil, procure os serviços de emergência e os canais de ajuda do seu país."]),
         ("Se você pensa em se machucar", ["Fale com alguém agora. O CVV atende pelo 188, 24 horas, de graça, e também por chat em cvv.org.br. "
-                                          "Em emergência, ligue para o SAMU (192) ou vá a um pronto-socorro."], []),
+                                          "Em emergência, ligue para o SAMU (192) ou vá a um pronto-socorro. Em Portugal: 1411, Linha Nacional de Prevenção do Suicídio, 24 horas, gratuita; 112 em emergência."], []),
         ("Sexo: consentimento, saúde e lei", ["O conteúdo sexual é para maiores de 18 anos. Nenhuma prática citada é recomendação ou incentivo. "
                                               "Toda prática exige o consentimento livre de todos os envolvidos, que pode ser retirado a qualquer momento, e cuidado com a saúde. "
                                               "As leis mudam de país para país: informe-se sobre a do lugar onde você está."], []),
@@ -2342,11 +2371,11 @@ NOTICE = dict(
     tools=dict(
         scale="A Escala do Amor é um retrato do que você sente hoje, feito com as suas próprias respostas. Não avalia a outra pessoa, não diz se a relação é saudável e não substitui acompanhamento psicológico. Se o que apareceu aqui preocupa você ou faz sofrer, converse com um psicólogo.",
         couple="O Teste de Casal mostra onde as respostas de vocês diferem. Não diz quem tem razão e não substitui terapia de casal: se as diferenças viram briga constante, procurem um terapeuta de casal. Se há medo, controle, ameaça ou agressão, isso não é assunto para teste: procure ajuda pelo 180, ou pelo 190 em emergência.",
-        selflove="O Autoamor não mede autoestima e não diagnostica depressão, ansiedade nem qualquer transtorno. Se a tristeza, a culpa ou a autocrítica são constantes e atrapalham a sua vida, procure um psicólogo ou um psiquiatra. Se você pensa em se machucar ou em tirar a própria vida, ligue agora para o CVV (188, 24 horas, gratuito) ou vá a um pronto-socorro.",
+        selflove="O Autoamor não mede autoestima e não diagnostica depressão, ansiedade nem qualquer transtorno. Se a tristeza, a culpa ou a autocrítica são constantes e atrapalham a sua vida, procure um psicólogo ou um psiquiatra. Se você pensa em se machucar ou em tirar a própria vida, ligue agora para o CVV (188, 24 horas, gratuito) ou vá a um pronto-socorro. Em Portugal: 1411, Linha Nacional de Prevenção do Suicídio, 24 horas, gratuita; 112 em emergência.",
         selfdiscover="A Autodescoberta é um exercício de reflexão. Não diagnostica nada e não define a sua orientação sexual, a sua identidade de gênero nem qualquer outro rótulo: quem diz quem você é, é você. Se essas questões trazem sofrimento, procure um psicólogo de sua confiança. Se você sofre rejeição ou violência por causa delas, o Disque 100 recebe denúncias.",
         stay="O Ficar ou ir? organiza as suas razões. Ele não decide por você e não é aconselhamento psicológico nem jurídico. Separação, guarda de filhos, moradia e dinheiro pedem um advogado ou a Defensoria Pública, e um psicólogo ajuda a atravessar o processo. Se há violência, ameaça ou controle, a prioridade é a sua segurança: ligue 180, ou 190 em emergência.",
         limits="Os Limites servem para conversar sobre acordos entre adultos. O resultado não diz o que é certo, não prova traição e não vale como acordo jurídico. Limite é o que se combina, não o que se impõe: se a outra pessoa controla com quem você fala, o seu celular, o seu dinheiro ou a sua roupa, isso é sinal de relacionamento abusivo, e o 180 orienta.",
-        spark="O Manter a Chama é uma lista de ideias para adultos, e nada nela é recomendação. Só vale o que todos os envolvidos querem, e qualquer pessoa pode mudar de ideia a qualquer momento. Dificuldades sexuais que persistem, como dor ou falta de desejo, pedem um médico ou um sexólogo; conflitos que se repetem, um terapeuta de casal. A lista não substitui nenhum deles.",
+        spark="O Manter a Chama é uma lista de ideias para adultos, e nada nela é recomendação. Só vale o que todos os envolvidos querem, e qualquer pessoa pode mudar de ideia a qualquer momento. Dificuldades sexuais que persistem, como dor ou falta de desejo, pedem um médico ou um sexólogo; conflitos que se repetem, um terapeuta de casal. A lista não substitui nenhum deles. Se você diz sim por medo ou por pressão, isso é violência, não preferência: ligue 180, sem o par, antes de qualquer terapia de casal.",
         lovelist="Antes de Partir: Amor é uma lista de desejos, não um padrão do que um relacionamento precisa ter. Não ter vivido um item não é falha, e nenhum item vale como conselho para a sua vida. Se a solidão ou a comparação com os outros trazem sofrimento, um psicólogo pode ajudar.",
         sexlist="Antes de Partir: Sexo é uma lista para adultos, e nenhum item é recomendação ou incentivo. Toda prática exige o consentimento de todos os envolvidos, que pode ser retirado a qualquer momento, além de cuidado com a saúde e respeito à lei do lugar onde você está; a escolha e o risco são de quem pratica. Dúvidas de saúde sexual são assunto para um médico, e dificuldades sexuais, para um sexólogo. Se alguém forçou ou pressionou você a um ato sexual, isso é violência: procure ajuda pelo 180 ou pelo Disque 100, ou pelo 190 em emergência.",
         myths="A Mitologia Sexual é educação sexual em linhas gerais. Não é orientação médica, psicológica nem jurídica: as leis mudam de país para país, e as explicações resumem assuntos que têm exceções. Para sintomas, prevenção, contracepção e exames, consulte um profissional de saúde; para um caso concreto de lei, um advogado ou a Defensoria Pública. Se você sofreu violência sexual, a culpa não é sua: procure atendimento de saúde o quanto antes e ligue 180 ou Disque 100.",
