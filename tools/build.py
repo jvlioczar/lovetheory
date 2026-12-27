@@ -16,9 +16,9 @@ BUILT = datetime.date.today().isoformat()
 FONTS = "https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DynaPuff:wght@700&family=DM+Sans:wght@400;600;700&display=swap"
 ORG = {"@type": "Organization", "@id": "https://biblioverse.org/#organization", "name": "BiblioVerse", "url": "https://biblioverse.org"}
 LANGS = [("en", data_en, ""), ("pt", data_pt, "pt/")]
-# fecha o grupo aberto do menu ao clicar fora ou apertar Esc (o menu existe em todas as páginas, com ou sem app.js)
+# fecha o grupo aberto do menu ao clicar fora, quando o foco sai dele ou com Esc, que devolve o foco ao nome do grupo (o menu existe em todas as páginas, com ou sem app.js)
 NAV_JS = ('<script>(function(){function c(t){document.querySelectorAll(".menu details[open]").forEach(function(d){if(!t||!d.contains(t))d.open=false})}'
-          'document.addEventListener("click",function(e){c(e.target)});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>\n')
+          'document.addEventListener("click",function(e){c(e.target)});document.addEventListener("focusin",function(e){c(e.target)});document.addEventListener("keydown",function(e){if(e.key==="Escape"){var a=document.activeElement,d=a&&a.closest&&a.closest(".menu details[open]");if(d)d.querySelector("summary").focus();c()}})})();</script>\n')
 # Versão curta da Mitologia Sexual: (número de afirmações do tema quando a escolha foi feita, índices das essenciais).
 # Se o tema ganhar ou perder afirmações, o build para: os índices precisam ser revistos.
 MYTHS_SHORT = {

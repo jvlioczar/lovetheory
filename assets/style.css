@@ -196,7 +196,7 @@ table.balance select { padding: 6px 8px; font-size: 13px; width: auto; box-shado
 .bl-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .bl-counts .stat { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; }
 .bl-counts .stat b { font-family: var(--serif); font-size: 18px; color: var(--magenta-d); }
-details.bl-block > summary { font-weight: 700; cursor: var(--cur-p, pointer); } details.bl-block h4 { margin: 14px 0 4px; } details.bl-block ul { margin: 0 0 8px; }
+details.bl-block > summary { font-weight: 700; cursor: var(--cur-p, pointer); } details.bl-block .h4 { margin: 14px 0 4px; } details.bl-block ul { margin: 0 0 8px; }
 .fb { margin-top: 10px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 8px; font-size: 15px; background: var(--cream); }
 .fb.ok { background: #d6ebd3; } .fb.no { background: #f7c9c9; }
 .opt:has(input:disabled) { cursor: var(--cur, default); box-shadow: none; } .opt:has(input:disabled:not(:checked)) { opacity: .6; }
@@ -326,7 +326,7 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 18px; border-radius: 
 dialog.share { border: 1.5px solid var(--ink); border-radius: 12px; padding: 0; width: min(92vw, 560px); box-shadow: var(--shadow); background: var(--paper-2); color: var(--ink); }
 dialog.share::backdrop { background: rgba(42, 29, 44, .55); }
 .share-in { padding: 18px 20px 22px; }
-.share-in h3 { margin: 0 0 4px; }
+.share-in h2 { margin: 0 0 4px; font-size: clamp(20px, 2.1vw, 25px); }
 .share-in canvas { width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; display: block; margin: 12px 0; }
 .share-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 26px; cursor: var(--cur-p, pointer); line-height: 1; color: var(--ink); }
 /* glossário */

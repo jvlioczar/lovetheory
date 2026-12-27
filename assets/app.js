@@ -122,13 +122,26 @@
     ORDER.forEach(function (k, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n, lx = cx + (R + R * .17) * Math.cos(a), ly = cy + (R + R * .17) * Math.sin(a); x.textAlign = Math.abs(Math.cos(a)) < .2 ? "center" : (Math.cos(a) > 0 ? "left" : "right"); x.fillText(BY[k].short || BY[k].name, lx, ly + R * .035); });
     x.restore();
   }
+  /* copiar um link: só diz "copiado" quando copiou. Se o navegador recusa, o link fica selecionado e um aviso pede para copiar à mão */
+  function copyLink(btn, el) {
+    var label = btn.getAttribute("data-label") || btn.textContent, box = btn.closest(".actions"), old = box.parentNode.querySelector("[data-copy-fail]");
+    btn.setAttribute("data-label", label);
+    if (!old) { old = document.createElement("p"); old.className = "small"; old.setAttribute("role", "status"); old.setAttribute("data-copy-fail", ""); box.parentNode.insertBefore(old, box); }
+    var done = function () { old.textContent = ""; btn.textContent = T.copied; setTimeout(function () { btn.textContent = label; }, 1800); };
+    var manual = function () {
+      var r = document.createRange(), s = window.getSelection(), ok = false; r.selectNodeContents(el); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand("copy"); } catch (e) { }
+      if (ok) { s.removeAllRanges(); done(); } else old.textContent = T.copy_fail;
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(done, manual); else manual();
+  }
   function shareDialog(spec) {
     var dlg = $("dialog.share");
-    if (!dlg) { dlg = document.createElement("dialog"); dlg.className = "share"; document.body.appendChild(dlg); dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); }); }
+    if (!dlg) { dlg = document.createElement("dialog"); dlg.className = "share"; dlg.setAttribute("aria-labelledby", "share-t"); document.body.appendChild(dlg); dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); }); }
     var kinds = []; if (spec.values) kinds.push(["radar", T.chart_radar]); if (spec.rows) kinds.push(["bars", spec.rowsLabel || T.chart_bars]); if (spec.groups) kinds.push(["groups", spec.groupsLabel || T.chart_prefs]);
-    dlg.innerHTML = '<div class="share-in"><button type="button" class="share-x" aria-label="' + esc(T.close) + '">×</button><h3>' + esc(T.share_title) + '</h3><p class="muted">' + esc(T.share_text) + '</p><div class="opts">' +
+    dlg.innerHTML = '<div class="share-in"><button type="button" class="share-x" aria-label="' + esc(T.close) + '">×</button><h2 id="share-t">' + esc(T.share_title) + '</h2><p class="muted">' + esc(T.share_text) + '</p><div class="opts">' +
       FMTS.map(function (f, i) { return '<label class="opt"><input type="radio" name="fmt" value="' + f.k + '"' + (i === 0 ? " checked" : "") + '> ' + esc(T.fmt[f.k]) + '</label>'; }).join("") +
-      '</div>' + (kinds.length > 1 ? '<div class="opts">' + kinds.map(function (c, i) { return '<label class="opt"><input type="radio" name="chart" value="' + c[0] + '"' + (i === 0 ? " checked" : "") + '> ' + esc(c[1]) + '</label>'; }).join("") + '</div>' : "") + '<canvas width="1080" height="1350" aria-label="' + esc(T.share_preview) + '"></canvas><div class="actions"><button type="button" class="btn" data-dl>' + esc(T.download_png) + '</button></div></div>';
+      '</div>' + (kinds.length > 1 ? '<div class="opts">' + kinds.map(function (c, i) { return '<label class="opt"><input type="radio" name="chart" value="' + c[0] + '"' + (i === 0 ? " checked" : "") + '> ' + esc(c[1]) + '</label>'; }).join("") + '</div>' : "") + '<canvas width="1080" height="1350" role="img" aria-label="' + esc(T.share_preview) + '"></canvas><div class="actions"><button type="button" class="btn" data-dl>' + esc(T.download_png) + '</button></div></div>';
     var cv = $("canvas", dlg), fmtc = FMTS[0], chart = kinds.length ? kinds[0][0] : "";
     function draw() {
       var W = fmtc.w, H = fmtc.h, sq = fmtc.k === "square"; cv.width = W; cv.height = H; var x = cv.getContext("2d");
@@ -177,21 +190,22 @@
         var rowH = Math.min(Math.round(W * (cols === 2 ? (H < 1600 ? .125 : .15) : .072)), Math.floor(avail / perCol)), y0 = y;
         /* u: altura que dimensiona o texto; quando sobra espaço, a linha cresce e o texto para num teto */
         var u = Math.min(rowH, Math.round(W * .1)), gapT = Math.round(W * .015);
-        /* linha alta (story) e algum nome não cabe ao lado da posição: a posição desce para a linha de baixo e o nome fica inteiro */
-        var tall = cols === 2 && rowH >= Math.round(W * .115) && rows.some(function (r) {
+        /* algum nome não cabe ao lado da posição: a posição desce para a linha de baixo e o nome fica inteiro.
+           Na linha alta (story) isso vale já no tamanho cheio; nas outras, só depois de o nome diminuir até o mínimo */
+        var roomy = cols === 2 && rowH >= Math.round(W * .115), tall = rows.some(function (r) {
           x.font = "700 " + Math.round(u * .33) + "px Caveat, cursive"; var w = x.measureText(r.pos).width;
-          x.font = "700 " + Math.round(u * .25) + "px 'DM Sans', sans-serif"; return x.measureText(r.name).width > cw - w - gapT;
+          x.font = "700 " + Math.round(u * (roomy ? .25 : .21)) + "px 'DM Sans', sans-serif"; return x.measureText(r.name).width > cw - w - gapT;
         });
         if (tall) u = Math.min(Math.round(rowH / 1.2), Math.round(W * .1));
         rows.forEach(function (r, i) {
           var c = Math.floor(i / perCol), cx0 = px + c * (cw + gapC), ry = y0 + (i - c * perCol) * rowH;
           x.textAlign = "right"; x.fillStyle = "#b8236f"; x.font = "700 " + Math.round(u * .33) + "px Caveat, cursive";
           if (tall) { x.textAlign = "left"; x.fillText(r.pos, cx0, ry + u * .54); } else x.fillText(r.pos, cx0 + cw, ry + u * .29);
-          var posW = tall ? -gapT : x.measureText(r.pos).width, nm = r.name, nf = Math.round(u * .25), nMin = Math.round(u * .21);
+          var posW = tall ? -gapT : x.measureText(r.pos).width, nm = r.name, nf = Math.round(u * .25);
           x.textAlign = "left"; x.fillStyle = "#2a1d2c"; x.font = "700 " + nf + "px 'DM Sans', sans-serif";
-          /* o nome primeiro diminui um pouco; só depois é cortado */
-          while (nf > nMin && x.measureText(nm).width > cw - posW - gapT) { nf--; x.font = "700 " + nf + "px 'DM Sans', sans-serif"; }
-          while (nm.length > 3 && x.measureText(nm).width > cw - posW - gapT) nm = nm.replace(/…$/, "").slice(0, -1) + "…";
+          /* o nome diminui até caber e nunca é cortado */
+          while (nf > 8 && x.measureText(nm).width > cw - posW - gapT) { nf--; x.font = "700 " + nf + "px 'DM Sans', sans-serif"; }
+          if (!cv._nf || nf < cv._nf) cv._nf = nf;
           x.fillText(nm, cx0, ry + u * .27);
           var by = ry + u * (tall ? .64 : .37), bh = Math.round(u * .16);
           rr(x, cx0, by, cw, bh, 99); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 2; x.strokeStyle = "#2a1d2c"; x.stroke();
@@ -205,7 +219,7 @@
           if (!cv._pf || pf < cv._pf) cv._pf = pf;
           x.textAlign = "left"; x.fillText(r.poles[0], cx0, by + bh + u * .29); x.textAlign = "right"; x.fillText(r.poles[1], cx0 + cw, by + bh + u * .29);
         });
-        x.textAlign = "left"; y = y0 + perCol * rowH; cv.dataset.pole = Math.round(u * .26) + "/" + cv._pf; cv._pf = 0;
+        x.textAlign = "left"; y = y0 + perCol * rowH; cv.dataset.pole = Math.round(u * .26) + "/" + cv._pf; cv._pf = 0; cv.dataset.name = (tall ? "tall " : "") + cv._nf; cv._nf = 0;
       } else if (groups) {
         /* etiquetas por grupo; a letra diminui até caber na altura disponível */
         var gsz = Math.round(W * .03), lay;
@@ -518,8 +532,8 @@
           '<p class="code" id="cpl-url">' + esc(url) + '</p><div class="actions"><button class="btn" type="button" data-copy>' + esc(T.copy_link) + '</button>' + (navigator.share ? '<button class="btn ghost" type="button" data-share-link>' + esc(T.share_sys) + '</button>' : "") + '</div><p class="muted">' + esc(T.link_warn) + '</p></div>';
         if (p1) h += results(p1, base());
         setTimeout(function () {
-          var c = root.querySelector("[data-copy]"); if (c) c.addEventListener("click", function () { navigator.clipboard && navigator.clipboard.writeText(url); c.textContent = T.copied; });
-          var s = root.querySelector("[data-share-link]"); if (s) s.addEventListener("click", function () { navigator.share({ title: T.c_kicker, url: url }); });
+          var c = root.querySelector("[data-copy]"); if (c) c.addEventListener("click", function () { copyLink(c, $("#cpl-url", root)); });
+          var s = root.querySelector("[data-share-link]"); if (s) s.addEventListener("click", function () { navigator.share({ title: T.c_kicker, url: url }).catch(function () { }); });
           if (p1) wireShare(p1, base());
         }, 0);
       }
@@ -688,7 +702,7 @@
       };
       out += sl.filter(function (s) { return !s.more && v[s.key] != null; }).map(row).join("");
       var moreDone = sl.filter(function (s) { return s.more && okd[s.key]; }), loose = sl.filter(function (s) { return v[s.key] != null && !okd[s.key]; });
-      if (moreDone.length) out += '<h4 style="margin-top:18px">' + esc(T.more_sliders) + '</h4>' + moreDone.map(row).join("");
+      if (moreDone.length) out += '<h3 class="h4" style="margin-top:18px">' + esc(T.more_sliders) + '</h3>' + moreDone.map(row).join("");
       if (loose.length) out += '<div class="note" data-loose><h3>' + esc(T.sd_loose) + '</h3><p>' + esc(T.sd_loose_text) + '</p>' + loose.map(row).join("") + '</div>';
       var far = sl.filter(function (s) { return s.presumed != null && okd[s.key] && Math.abs(v[s.key] - s.presumed) >= 2; }), variable = sl.filter(function (s) { return okd[s.key] && (va[s.key] || 0) >= 3; });
       var nm = function (xs) { return xs.map(function (s) { return s.name; }).join(", "); };
@@ -982,7 +996,7 @@
       div.sort(function (p, q) { return q.gi - p.gi || q.d - p.d; });
       var pct = both.length ? Math.round(agree / both.length * 100) : 0;
       var rows = G.map(function (g) { var idx = gItems(g[0]).filter(function (i) { return x.ans[i] >= 0 && y.ans[i] >= 0; }); var ok = idx.filter(function (i) { return Math.abs(x.ans[i] - y.ans[i]) <= 1; }).length; return { g: g, avg: idx.length ? ok / idx.length * 100 : null }; }).filter(function (r) { return r.avg != null; });
-      var h = '<div class="step result"><p class="eyebrow">' + fmt(esc(T.lm_pair_kicker), { x: esc(x.me), y: esc(y.me) }) + '</p><h2>' + esc(T.lm_pair_title) + '</h2><p>' + fmt(esc(T.lm_agree), { p: pct }) + '</p><h4>' + esc(T.lm_group_agree) + '</h4>' + groupBars(rows, 100) + '</div>';
+      var h = '<div class="step result"><p class="eyebrow">' + fmt(esc(T.lm_pair_kicker), { x: esc(x.me), y: esc(y.me) }) + '</p><h2>' + esc(T.lm_pair_title) + '</h2><p>' + fmt(esc(T.lm_agree), { p: pct }) + '</p><h3 class="h4">' + esc(T.lm_group_agree) + '</h3>' + groupBars(rows, 100) + '</div>';
       h += '<div class="step"><h3>' + esc(T.lm_diverge_title) + '</h3><p class="muted">' + esc(T.lm_diverge_text) + '</p>' +
         (div.length ? '<div class="tbl"><table><tr><th>' + esc(T.lm_th[0]) + '</th><th>' + esc(x.me) + '</th><th>' + esc(y.me) + '</th></tr>' + div.map(function (r) { return '<tr><td>' + esc(L.items[r.i][1]) + ' <span class="muted">· ' + esc(G[r.gi][1]) + '</span></td><td>' + esc(L.options[r.a][1]) + '</td><td>' + esc(L.options[r.b][1]) + '</td></tr>'; }).join("") + '</table></div>' : '<div class="note">' + esc(T.lm_none_diverge) + '</div>') +
         '<p>' + (dcBoth ? fmt(esc(T.lm_both_context), { n: dcBoth }) + " " : "") + (dcOne ? fmt(esc(T.lm_one_context), { n: dcOne }) : "") + '</p></div>';
@@ -995,7 +1009,7 @@
     }
     var pairCache = null;
     function wire() {
-      var c = root.querySelector("[data-copy]"), u = root.querySelector("#lm-url"); if (c && u) c.addEventListener("click", function () { navigator.clipboard && navigator.clipboard.writeText(u.textContent); c.textContent = T.copied; });
+      var c = root.querySelector("[data-copy]"), u = root.querySelector("#lm-url"); if (c && u) c.addEventListener("click", function () { copyLink(c, u); });
       var a = root.querySelector("[data-again]"); if (a) a.addEventListener("click", function () { st = { step: 0, mode: st.mode, me: st.me, you: st.you, ans: st.ans.map(function () { return -1; }) }; render(); });
       var fu = root.querySelector("[data-full]"); if (fu) fu.addEventListener("click", function () { st.mode = "full"; st.step = 1; render(); });
       var s = root.querySelector("[data-share]"); if (!s) return;
@@ -1121,7 +1135,7 @@
       var set = {}; idxs.forEach(function (i) { set[i] = 1; });
       return G.map(function (x) {
         var own = x.idx.filter(function (i) { return set[i]; }); if (!own.length) return "";
-        return '<h4>' + esc(x.g.title) + '</h4><ul>' + own.map(function (i) { var tg = tagOf ? tagOf(i) : ""; return '<li>' + esc(flat[i]) + (tg ? ' <span class="muted">· ' + esc(tg) + '</span>' : "") + '</li>'; }).join("") + '</ul>';
+        return '<h3 class="h4">' + esc(x.g.title) + '</h3><ul>' + own.map(function (i) { var tg = tagOf ? tagOf(i) : ""; return '<li>' + esc(flat[i]) + (tg ? ' <span class="muted">· ' + esc(tg) + '</span>' : "") + '</li>'; }).join("") + '</ul>';
       }).join("");
     }
     function block(title, text, idxs, open, tagOf) {
@@ -1155,7 +1169,7 @@
       pairCache = null;
       var h = '<div class="step result"><p class="eyebrow">' + esc(L.kicker) + ' · ' + esc(st.mode === "short" ? T.ver_short : T.ver_full) + ' · ' + esc(st.me) + ' · ' + esc(fmtDate(saved.date)) + '</p><h2>' + esc(X.solo_title) + '</h2><p class="muted">' + fmt(esc(T.bl_answered), { n: s.answered, N: s.total }) + '</p>' +
         '<p class="bl-counts">' + [3, 2, 1, 0].map(function (k) { return '<span class="stat"><b>' + s.c[k] + '</b> ' + esc(L.options[k][1]) + '</span>'; }).join("") + '</p>' +
-        (s.rows.length ? '<h4>' + esc(X.bar_title) + '</h4>' + barsOf(s.rows) : '<div class="note">' + esc(T.bl_none) + '</div>') + '</div>';
+        (s.rows.length ? '<h3 class="h4">' + esc(X.bar_title) + '</h3>' + barsOf(s.rows) : '<div class="note">' + esc(T.bl_none) + '</div>') + '</div>';
       h += '<div class="step">' + (s.answered && !s.by[2].length ? '<div class="note">' + esc(X.want_empty) + '</div>' : "") + block(X.want_title, null, s.by[2], true) + block(X.maybe_title, null, s.by[1], false) + block(X.done_title, null, s.by[3], false) + pickBox(s.by[2].concat(s.by[3])) + '</div>';
       h += '<div class="step"><h3>' + esc(X.link_title) + '</h3><p class="muted">' + esc(X.link_text) + '</p><p class="code" id="bl-url">' + esc(url) + '</p><div class="actions"><button class="btn" type="button" data-copy>' + esc(T.bl_copy) + '</button>' + shareBtn(X.share_btn) +
         (st.mode === "short" ? '<button class="btn ghost" type="button" data-full>' + esc(T.ver_to_full) + '</button>' : "") +
@@ -1185,7 +1199,7 @@
       return h;
     }
     function wire() {
-      var c = root.querySelector("[data-copy]"), u = root.querySelector("#bl-url"); if (c && u) c.addEventListener("click", function () { navigator.clipboard && navigator.clipboard.writeText(u.textContent); c.textContent = T.copied; });
+      var c = root.querySelector("[data-copy]"), u = root.querySelector("#bl-url"); if (c && u) c.addEventListener("click", function () { copyLink(c, u); });
       var up = root.querySelector("[data-update]"); if (up) up.addEventListener("click", function () { st.step = 0; render(); });
       var fu = root.querySelector("[data-full]"); if (fu) fu.addEventListener("click", function () { st.mode = "full"; st.step = 1; st.dirty = true; render(); });
       var rd = root.querySelector("[data-redo]"); if (rd) rd.addEventListener("click", function () { store.set(key, null); saved = null; st = { step: 0, mode: st.mode, me: st.me, you: st.you, ans: blank(), parts: L.sections.map(function (s) { return !!s["default"]; }), dirty: false }; render(); });
@@ -1316,7 +1330,7 @@
       if (!st.keep) { saved = { v: M.v, date: new Date().toISOString(), mode: st.mode, ans: st.ans, parts: st.parts }; store.set("myths", saved); st.keep = true; }
       var s = score(st.ans, st.parts, st.mode), lv = !s.a ? null : X.levels[s.pct < 50 ? 0 : s.pct < 70 ? 1 : s.pct < 90 ? 2 : 3];
       var h = '<div class="step result"><p class="eyebrow">' + esc(M.kicker) + ' · ' + esc(st.mode === "short" ? X.short_name : X.full_name) + ' · ' + esc(fmtDate(saved.date)) + '</p><h2>' + fmt(esc(X.result_title), { c: s.c, n: s.a }) + '</h2><p class="muted">' + fmt(esc(X.answered), { a: s.a, n: s.n }) + '</p>' +
-        (lv ? '<p>' + esc(lv) + '</p><h4>' + esc(X.bar_title) + '</h4><div class="bars">' + s.rows.map(function (r) { return '<div class="bar"><span>' + esc(r.name) + '</span><i><b style="width:' + r.pct + '%"></b></i><span class="v">' + esc(r.label) + '</span></div>'; }).join("") + '</div>' : '<div class="note">' + esc(X.empty) + '</div>') + '</div>';
+        (lv ? '<p>' + esc(lv) + '</p><h3 class="h4">' + esc(X.bar_title) + '</h3><div class="bars">' + s.rows.map(function (r) { return '<div class="bar"><span>' + esc(r.name) + '</span><i><b style="width:' + r.pct + '%"></b></i><span class="v">' + esc(r.label) + '</span></div>'; }).join("") + '</div>' : '<div class="note">' + esc(X.empty) + '</div>') + '</div>';
       if (s.a) h += '<div class="step">' + (s.bel.length + s.dou.length + s.unk.length ? review(X.believed, s.bel, true) + review(X.doubted, s.dou, !s.bel.length) + review(X.unknown, s.unk, !s.bel.length && !s.dou.length) : '<div class="note">' + esc(X.none_wrong) + '</div>') + '</div>';
       h += '<div class="step">' + (st.mode === "short" ? '<h3>' + esc(X.full_name) + ' <span class="muted">· ' + sizeOf(N - s.a) + '</span></h3><p class="muted">' + esc(X.to_full_text) + '</p><div class="actions"><button class="btn" type="button" data-full>' + esc(X.to_full) + '</button></div>' : "") +
         '<h3>' + esc(X.next_title) + '</h3><ul>' + X.next.map(function (k) { return '<li><a href="' + esc(P[k[0]]) + '">' + esc(k[1]) + '</a>: ' + esc(k[2]) + '</li>'; }).join("") + '</ul><div class="actions">' + (s.a ? shareBtn(X.share_btn) : "") + '<button class="btn ghost" type="button" data-again>' + esc(X.again) + '</button></div></div>';
@@ -1381,6 +1395,7 @@
       var st = t.closest(".step"), h = st && st.querySelector("h3"); t.setAttribute("tabindex", "0"); t.setAttribute("role", "region");
       if (h) t.setAttribute("aria-labelledby", nid(h, "t"));
     });
+    scope.querySelectorAll("[data-copy]:not([aria-live])").forEach(function (b) { b.setAttribute("aria-live", "polite"); });
     scope.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.classList.contains("on") ? "true" : "false"); });
     scope.querySelectorAll("table.balance select:not([aria-label])").forEach(function (sel) { var td = sel.closest("tr").querySelector("td"); sel.setAttribute("aria-label", (td ? td.textContent : "") + " · " + T.th_weight); });
   }
